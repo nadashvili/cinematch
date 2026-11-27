@@ -1,0 +1,182 @@
+
+        @font-face {
+            font-family: 'CustomSiteFont';
+            src: url('./Dachi%20The%20Lynx%20-%20Regular.otf') format('opentype'),
+                 url('Dachi The Lynx - Regular.otf') format('opentype');
+            font-weight: 100 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        *, *::before, *::after, html, body, input, button, textarea, select {
+            font-family: 'CustomSiteFont', sans-serif !important;
+        }
+
+        body {
+            background-color: #09090d;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #272736;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e50914;
+        }
+        /* Subtle Glow & Animations */
+        .glow-accent {
+            box-shadow: 0 0 25px rgba(229, 9, 20, 0.25);
+        }
+        .glow-purple {
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.2);
+        }
+        @keyframes pulseScan {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+        .animate-scan {
+            animation: pulseScan 2s infinite ease-in-out;
+        }
+        .glass-panel {
+            background: rgba(19, 19, 28, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+            #cm-marquee-root {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        padding: 20px 0;
+        background: linear-gradient(180deg, rgba(19, 19, 28, 0.85) 0%, rgba(9, 9, 13, 0.95) 100%);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+        mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+        box-sizing: border-box;
+    }
+    #cm-marquee-root * {
+        box-sizing: border-box;
+    }
+    @keyframes cmMarqueeScroll {
+        0% { transform: translate3d(0, 0, 0); }
+        100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .cm-marquee-track {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        width: max-content;
+        padding: 0 12px;
+        will-change: transform;
+        animation: cmMarqueeScroll 48s linear infinite;
+    }
+    #cm-marquee-root:hover .cm-marquee-track {
+        animation-play-state: paused;
+    }
+    #cm-marquee-root:hover .cm-marquee-card:not(:hover) {
+        opacity: 0.52;
+        filter: brightness(0.82);
+    }
+    .cm-marquee-card {
+        position: relative;
+        width: 132px;
+        aspect-ratio: 2 / 3;
+        border-radius: 16px;
+        overflow: hidden;
+        flex-shrink: 0;
+        background: #1c1c28;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+        text-decoration: none;
+        display: block;
+        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, filter 0.35s ease, box-shadow 0.4s ease, border-color 0.35s ease;
+    }
+    @media (min-width: 640px) {
+        .cm-marquee-card {
+            width: 148px;
+        }
+    }
+    .cm-marquee-card:hover {
+        transform: translateY(-6px) scale(1.06);
+        border-color: rgba(229, 9, 20, 0.85);
+        box-shadow: 0 16px 32px -6px rgba(229, 9, 20, 0.42), 0 0 20px rgba(139, 92, 246, 0.28);
+    }
+    .cm-marquee-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.7s ease;
+    }
+    .cm-marquee-card:hover img {
+        transform: scale(1.1);
+    }
+    .cm-marquee-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, #09090d 0%, rgba(9, 9, 13, 0.25) 45%, rgba(0, 0, 0, 0.3) 100%);
+        pointer-events: none;
+    }
+    .cm-marquee-top {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px;
+    }
+    .cm-badge-type {
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.65);
+        backdrop-filter: blur(6px);
+        color: #e5e7eb;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .cm-badge-rating {
+        font-size: 10px;
+        font-weight: 800;
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.72);
+        backdrop-filter: blur(6px);
+        color: #fbbf24;
+        border: 1px solid rgba(251, 191, 36, 0.25);
+    }
+    .cm-marquee-bottom {
+        position: absolute;
+        bottom: 8px;
+        left: 10px;
+        right: 10px;
+    }
+    .cm-card-title {
+        margin: 0 0 2px 0;
+        font-size: 12px;
+        font-weight: 800;
+        color: #ffffff;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+    }
+    .cm-card-year {
+        margin: 0;
+        font-size: 10px;
+        font-weight: 600;
+        color: #9ca3af;
+    }

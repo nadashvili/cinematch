@@ -1,0 +1,28 @@
+{
+"featuredCard": {
+"enabled": true,
+"badge": "სპონსორი",
+"tag": "#1 ადგილი",
+"posterImage": "https://i.postimg.cc/4xXYGSkN/20261127-202101.jpg",
+"bannerImage": "https://i.postimg.cc/25pX3hG6/1795793295684.jpg",
+"title": "რეკლამა",
+"subtitle": "შენი რეკლამის ადგილი",
+"modalHeading": "ადგილი შენი რეკლამისთვის",
+"modalDescription": "დაგვიკავშირდი და განათავსე შენი რეკლამა აქ.",
+"buttonText": "TikTok",
+"targetUrl": "https://www.tiktok.com/@cinematch.work.gd?_r=1&_t=ZS-9BlIMNQOD6C",
+"socialUrl": "https://www.instagram.com/gio.nadashvili?gwpx=dXEyaTg1OG91cjJl",
+"socialText": "Instagram"
+},
+"floatingSlideCard": {
+"enabled": true,
+"initialDelaySeconds": 1,
+"repeatIntervalSeconds": 45,
+"badge": "სპონსორი",
+"image": "https://i.postimg.cc/25pX3hG6/1795793295684.jpg",
+"title": "შენი რეკლამის ადგილი.",
+"description": "დაგვიკავშირდი და განათავსე შენი რეკლამა აქ.",
+"buttonText": "დაკავშირება",
+"targetUrl": "https://www.instagram.com/gio.nadashvili?gwpx=dXEyaTg1OG91cjJl"
+}
+}
