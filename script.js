@@ -1098,3 +1098,25 @@ function removeSelected(index) {
         .then(data => startWidget(data))
         .catch(() => startWidget(fallbackData));
 })();
+
+// 1. დამხმარე ფუნქცია GA4-ში მონაცემების გასაგზავნად
+function trackGA(eventName, params = {}) {
+  if (typeof gtag === 'function') {
+    gtag('event', eventName, params);
+  }
+}
+
+// 2. ავტომატურად იჭერს Keepz დონაციასა და სპონსორების ლინკებზე დაჭერას
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('a');
+  if (!link) return;
+
+  if (link.href.includes('keepz.me')) {
+    trackGA('click_donate', { location: 'header_or_banner' });
+  } else if (link.closest('.sponsor-card, .sponsor-modal, [data-sponsor]')) {
+    trackGA('click_sponsor', {
+      sponsor_name: link.dataset.sponsor || link.innerText.trim() || 'sponsor_link',
+      destination_url: link.href
+    });
+  }
+});
