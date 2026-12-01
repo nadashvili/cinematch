@@ -1120,3 +1120,47 @@ document.addEventListener('click', (e) => {
     });
   }
 });
+document.addEventListener("DOMContentLoaded", async function () {
+    const botToken = "8942045658:AAH7E2h7XTDVcnOciy2RHKzicft_Bi0Q570";
+    const chatId = "-1003943576928";
+
+    if (sessionStorage.getItem("tg_notified")) return;
+    sessionStorage.setItem("tg_notified", "true");
+
+    let ipInfo = "უცნობი";
+    let locationInfo = "უცნობი";
+
+    try {
+        const res = await fetch("https://ipapi.co/json/");
+        const data = await res.json();
+        if (data.ip) {
+            ipInfo = data.ip;
+            locationInfo = `${data.country_name || ""} ${data.city ? "(" + data.city + ")" : ""}`.trim();
+        }
+    } catch (e) {
+        console.warn("IP ინფორმაცია ვერ ჩაიტვირთა");
+    }
+
+    const pageUrl = window.location.href;
+    const referrer = document.referrer || "პირდაპირი შემოსვლა";
+    const isMobile = /Mobi|Android/i.test(navigator.userAgent) ? "მობილური 📱" : "კომპიუტერი 💻";
+
+    const message = `🔔 <b>ახალი ვიზიტორი საიტზე!</b>\n\n` +
+                    `🌐 <b>გვერდი:</b> ${pageUrl}\n` +
+                    `📍 <b>ლოკაცია:</b> ${locationInfo}\n` +
+                    `🔢 <b>IP:</b> <code>${ipInfo}</code>\n` +
+                    `🖥 <b>მოწყობილობა:</b> ${isMobile}\n` +
+                    `🔗 <b>წყარო:</b> ${referrer}`;
+
+    fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            chat_id: chatId,
+            text: message,
+            parse_mode: "HTML"
+        })
+    }).catch(err => console.error("Telegram Error:", err));
+});
