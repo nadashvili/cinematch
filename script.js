@@ -1121,46 +1121,84 @@ document.addEventListener('click', (e) => {
   }
 });
 document.addEventListener("DOMContentLoaded", async function () {
-    const botToken = "8942045658:AAH7E2h7XTDVcnOciy2RHKzicft_Bi0Q570";
-    const chatId = "-1003943576928";
+    const WORKER_URL = "https://cinematch.geo-konekti-official.workers.dev";
 
     if (sessionStorage.getItem("tg_notified")) return;
     sessionStorage.setItem("tg_notified", "true");
 
-    let ipInfo = "უცნობი";
-    let locationInfo = "უცნობი";
+    // 1. ახალი vs დაბრუნებული ვიზიტორი
+    const visitCount = Number(localStorage.getItem("cm_visit_count") || 0) + 1;
+    localStorage.setItem("cm_visit_count", String(visitCount));
+    const visitorType = visitCount === 1
+        ? "🆕 პირველი შემოსვლა"
+        : `🔄 დაბრუნებული (${visitCount}-ე ვიზიტი)`;
 
+    // 2. ოპერაციული სისტემის და ბრაუზერის ამოცნობა (მათ შორის TikTok/Instagram In-App)
+    const ua = navigator.userAgent || "";
+    const isMobile = /Mobi|Android|iPhone|iPad/i.test(ua);
+    const device = /iPad|Tablet/i.test(ua) ? "პლანშეტი 📲" : isMobile ? "მობილური 📱" : "კომპიუტერი 💻";
+
+    let os = "უცნობი";
+    if (/iPhone|iPad|iPod/i.test(ua)) os = "iOS (Apple)";
+    else if (/Android/i.test(ua)) {
+        const match = ua.match(/Android\s([0-9.]+)/);
+        os = match ? `Android ${match[1]}` : "Android";
+    } else if (/Windows NT 10/i.test(ua)) os = "Windows 10/11";
+    else if (/Mac OS X/i.test(ua)) os = "macOS";
+    else if (/Linux/i.test(ua)) os = "Linux";
+
+    let browser = "სხვა ბრაუზერი";
+    if (/TikTok|BytedanceWebview|musical_ly/i.test(ua)) browser = "TikTok-ის ბრაუზერი 🎵";
+    else if (/Instagram/i.test(ua)) browser = "Instagram-ის ბრაუზერი 📸";
+    else if (/FBAN|FBAV/i.test(ua)) browser = "Facebook-ის ბრაუზერი 📘";
+    else if (/Telegram/i.test(ua)) browser = "Telegram-ის ბრაუზერი ✈️";
+    else if (/Edg\//i.test(ua)) browser = "Microsoft Edge";
+    else if (/OPR\/|Opera/i.test(ua)) browser = "Opera";
+    else if (/Chrome\//i.test(ua) && !/Edg\//i.test(ua)) browser = "Google Chrome";
+    else if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua)) browser = "Apple Safari";
+
+    // 3. ეკრანის ზომა, ენა და ინტერნეტის სიჩქარე
+    const screenInfo = `${window.screen.width}x${window.screen.height}`;
+    const langInfo = (navigator.languages && navigator.languages.length)
+        ? navigator.languages.slice(0, 2).join(", ")
+        : (navigator.language || "უცნობი");
+
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const connection = conn ? `${(conn.effectiveType || "").toUpperCase()} (${conn.downlink || "?"} Mbps)` : "უცნობი";
+
+    // 4. ბატარეის დონე (მუშაობს Android/Chrome-ზე)
+    let batteryInfo = "";
     try {
-        const res = await fetch("https://ipapi.co/json/");
-        const data = await res.json();
-        if (data.ip) {
-            ipInfo = data.ip;
-            locationInfo = `${data.country_name || ""} ${data.city ? "(" + data.city + ")" : ""}`.trim();
+        if (navigator.getBattery) {
+            const bat = await navigator.getBattery();
+            const pct = Math.round(bat.level * 100);
+            batteryInfo = `${pct}% ${bat.charging ? "⚡ (იტენება)" : "🔋"}`;
         }
-    } catch (e) {
-        console.warn("IP ინფორმაცია ვერ ჩაიტვირთა");
-    }
+    } catch (_) {}
 
-    const pageUrl = window.location.href;
-    const referrer = document.referrer || "პირდაპირი შემოსვლა";
-    const isMobile = /Mobi|Android/i.test(navigator.userAgent) ? "მობილური 📱" : "კომპიუტერი 💻";
+    // 5. UTM პარამეტრები (თუ რეკლამიდან ან სპეციალური ლინკიდან გადმოვიდა)
+    const params = new URLSearchParams(window.location.search);
+    const utmParts = ["utm_source", "utm_medium", "utm_campaign"]
+        .map(k => params.get(k) ? `${k.replace("utm_", "")}: ${params.get(k)}` : null)
+        .filter(Boolean);
 
-    const message = `🔔 <b>ახალი ვიზიტორი საიტზე!</b>\n\n` +
-                    `🌐 <b>გვერდი:</b> ${pageUrl}\n` +
-                    `📍 <b>ლოკაცია:</b> ${locationInfo}\n` +
-                    `🔢 <b>IP:</b> <code>${ipInfo}</code>\n` +
-                    `🖥 <b>მოწყობილობა:</b> ${isMobile}\n` +
-                    `🔗 <b>წყარო:</b> ${referrer}`;
+    const payload = {
+        visitorType,
+        device,
+        os,
+        browser,
+        screen: screenInfo,
+        language: langInfo,
+        connection,
+        battery: batteryInfo,
+        pageUrl: window.location.href,
+        referrer: document.referrer || "პირდაპირი შემოსვლა",
+        utm: utmParts.join(" | ")
+    };
 
-    fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+    fetch(WORKER_URL, {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            chat_id: chatId,
-            text: message,
-            parse_mode: "HTML"
-        })
-    }).catch(err => console.error("Telegram Error:", err));
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+    }).catch(err => console.error("Notify Error:", err));
 });
