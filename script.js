@@ -1120,78 +1120,44 @@ document.addEventListener('click', (e) => {
     });
   }
 });
-document.addEventListener("DOMContentLoaded", async function () {
+document.addEventListener("DOMContentLoaded", function () {
     const WORKER_URL = "https://cinematch.geo-konekti-official.workers.dev";
 
     if (sessionStorage.getItem("tg_notified")) return;
     sessionStorage.setItem("tg_notified", "true");
 
-    // 1. ახალი vs დაბრუნებული ვიზიტორი
+    // 1. ახალი vs დაბრუნებული ვიზიტორი (მხოლოდ მომხმარებლის ბრაუზერში ინახება)
     const visitCount = Number(localStorage.getItem("cm_visit_count") || 0) + 1;
     localStorage.setItem("cm_visit_count", String(visitCount));
     const visitorType = visitCount === 1
         ? "🆕 პირველი შემოსვლა"
         : `🔄 დაბრუნებული (${visitCount}-ე ვიზიტი)`;
 
-    // 2. ოპერაციული სისტემის და ბრაუზერის ამოცნობა (მათ შორის TikTok/Instagram In-App)
+    // 2. ზოგადი მოწყობილობის ტიპი და საიდან შემოვიდა (TikTok / Instagram / ბრაუზერი)
     const ua = navigator.userAgent || "";
-    const isMobile = /Mobi|Android|iPhone|iPad/i.test(ua);
-    const device = /iPad|Tablet/i.test(ua) ? "პლანშეტი 📲" : isMobile ? "მობილური 📱" : "კომპიუტერი 💻";
+    const device = /iPad|Tablet/i.test(ua)
+        ? "პლანშეტი 📲"
+        : /Mobi|Android|iPhone/i.test(ua)
+            ? "მობილური 📱"
+            : "კომპიუტერი 💻";
 
-    let os = "უცნობი";
-    if (/iPhone|iPad|iPod/i.test(ua)) os = "iOS (Apple)";
-    else if (/Android/i.test(ua)) {
-        const match = ua.match(/Android\s([0-9.]+)/);
-        os = match ? `Android ${match[1]}` : "Android";
-    } else if (/Windows NT 10/i.test(ua)) os = "Windows 10/11";
-    else if (/Mac OS X/i.test(ua)) os = "macOS";
-    else if (/Linux/i.test(ua)) os = "Linux";
+    let sourceApp = "სტანდარტული ბრაუზერი 🌐";
+    if (/TikTok|BytedanceWebview|musical_ly/i.test(ua)) sourceApp = "TikTok-ის აპლიკაცია 🎵";
+    else if (/Instagram/i.test(ua)) sourceApp = "Instagram-ის აპლიკაცია 📸";
+    else if (/FBAN|FBAV/i.test(ua)) sourceApp = "Facebook-ის აპლიკაცია 📘";
+    else if (/Telegram/i.test(ua)) sourceApp = "Telegram-ის აპლიკაცია ✈️";
 
-    let browser = "სხვა ბრაუზერი";
-    if (/TikTok|BytedanceWebview|musical_ly/i.test(ua)) browser = "TikTok-ის ბრაუზერი 🎵";
-    else if (/Instagram/i.test(ua)) browser = "Instagram-ის ბრაუზერი 📸";
-    else if (/FBAN|FBAV/i.test(ua)) browser = "Facebook-ის ბრაუზერი 📘";
-    else if (/Telegram/i.test(ua)) browser = "Telegram-ის ბრაუზერი ✈️";
-    else if (/Edg\//i.test(ua)) browser = "Microsoft Edge";
-    else if (/OPR\/|Opera/i.test(ua)) browser = "Opera";
-    else if (/Chrome\//i.test(ua) && !/Edg\//i.test(ua)) browser = "Google Chrome";
-    else if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua)) browser = "Apple Safari";
-
-    // 3. ეკრანის ზომა, ენა და ინტერნეტის სიჩქარე
-    const screenInfo = `${window.screen.width}x${window.screen.height}`;
-    const langInfo = (navigator.languages && navigator.languages.length)
-        ? navigator.languages.slice(0, 2).join(", ")
-        : (navigator.language || "უცნობი");
-
-    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    const connection = conn ? `${(conn.effectiveType || "").toUpperCase()} (${conn.downlink || "?"} Mbps)` : "უცნობი";
-
-    // 4. ბატარეის დონე (მუშაობს Android/Chrome-ზე)
-    let batteryInfo = "";
-    try {
-        if (navigator.getBattery) {
-            const bat = await navigator.getBattery();
-            const pct = Math.round(bat.level * 100);
-            batteryInfo = `${pct}% ${bat.charging ? "⚡ (იტენება)" : "🔋"}`;
-        }
-    } catch (_) {}
-
-    // 5. UTM პარამეტრები (თუ რეკლამიდან ან სპეციალური ლინკიდან გადმოვიდა)
+    // 3. UTM პარამეტრები (რომ გაიგო რომელი რეკლამიდან გადმოვიდა)
     const params = new URLSearchParams(window.location.search);
     const utmParts = ["utm_source", "utm_medium", "utm_campaign"]
         .map(k => params.get(k) ? `${k.replace("utm_", "")}: ${params.get(k)}` : null)
         .filter(Boolean);
 
+    // 4. მხოლოდ ანონიმური, არაპერსონალური მეტრიკები
     const payload = {
         visitorType,
         device,
-        os,
-        browser,
-        screen: screenInfo,
-        language: langInfo,
-        connection,
-        battery: batteryInfo,
-        pageUrl: window.location.href,
+        browser: sourceApp,
         referrer: document.referrer || "პირდაპირი შემოსვლა",
         utm: utmParts.join(" | ")
     };
@@ -1200,7 +1166,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
-    }).catch(err => console.error("Notify Error:", err));
+    }).catch(() => {});
 });
 
 (function initMinimalMobileDonation() {
