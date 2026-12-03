@@ -1202,3 +1202,170 @@ document.addEventListener("DOMContentLoaded", async function () {
         body: JSON.stringify(payload)
     }).catch(err => console.error("Notify Error:", err));
 });
+
+(function initMinimalMobileDonation() {
+    // 1. მხოლოდ მობილურ ეკრანებზე
+    const isMobile = window.innerWidth <= 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    if (!isMobile) return;
+
+    // 2. გამოჩენის დრო (1000 = 1 წამი)
+    const SHOW_DELAY_MS = 1000;
+
+    // სესიაში ერთხელ ჩვენება (ტესტირებისას შეგიძლია false დააყენო)
+    const SHOW_ONCE_PER_SESSION = true;
+    const STORAGE_KEY = 'cm_minimal_don_v1';
+
+    if (SHOW_ONCE_PER_SESSION) {
+        try {
+            if (sessionStorage.getItem(STORAGE_KEY)) return;
+        } catch (_) {}
+    }
+
+    // 3. შენი სტილის მიხედვით დახვეწილი ცენტრალური დიზაინი და ფონის ბლარი
+    const style = document.createElement('style');
+    style.textContent = `
+        #cm-min-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 999999;
+            background: rgba(9, 9, 13, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            box-sizing: border-box;
+        }
+        #cm-min-backdrop.cm-show {
+            opacity: 1;
+        }
+        #cm-min-don {
+            position: relative;
+            width: 100%;
+            max-width: 330px;
+            background: linear-gradient(160deg, rgba(22, 16, 24, 0.96) 0%, rgba(13, 13, 19, 0.98) 100%);
+            border: 1.5px solid rgba(229, 9, 20, 0.75);
+            border-radius: 24px;
+            padding: 26px 22px 22px 22px;
+            color: #ffffff;
+            box-shadow: 0 25px 55px rgba(0, 0, 0, 0.9), 0 0 35px rgba(229, 9, 20, 0.25);
+            transform: scale(0.9) translateY(14px);
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        #cm-min-backdrop.cm-show #cm-min-don {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+        #cm-min-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: none;
+            color: #e50914;
+            font-size: 16px;
+            font-weight: 900;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            -webkit-tap-highlight-color: transparent;
+            transition: transform 0.15s ease, background 0.2s ease;
+        }
+        #cm-min-close:active {
+            transform: scale(0.9);
+            background: #f3f4f6;
+        }
+        .cm-min-text {
+            margin: 8px 0 18px 0;
+            padding: 0 14px;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.5;
+            color: #ff4d5a;
+        }
+        .cm-min-text span {
+            color: #ffffff;
+            font-weight: 900;
+            padding: 2px 7px;
+            text-shadow: 0px 0px 10px white;
+            border-radius: 8px;
+        }
+        .cm-min-btn {
+            display: block;
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 15px;
+            background: #ffffff;
+            color: #e50914 !important;
+            font-size: 14.5px;
+            font-weight: 900;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(229, 9, 20, 0.28);
+            transition: transform 0.15s ease, opacity 0.2s ease;
+            box-sizing: border-box;
+        }
+        .cm-min-btn:active {
+            transform: scale(0.97);
+            opacity: 0.92;
+        }
+    `;
+    document.head.appendChild(style);
+
+    function showCard() {
+        if (document.getElementById('cm-min-backdrop')) return;
+
+        if (SHOW_ONCE_PER_SESSION) {
+            try { sessionStorage.setItem(STORAGE_KEY, '1'); } catch (_) {}
+        }
+
+        const backdrop = document.createElement('div');
+        backdrop.id = 'cm-min-backdrop';
+        backdrop.innerHTML = `
+            <div id="cm-min-don" role="dialog" aria-modal="true">
+                <button id="cm-min-close" type="button" aria-label="დახურვა">✕</button>
+                <p class="cm-min-text">
+                    სიმბოლურად <span>1 ლარით</span> დაუჭირე მხარი პროექტს
+                </p>
+                <a href="https://tiny.keepz.me/4wtx87ev" target="_blank" rel="noopener noreferrer" id="cm-min-btn" class="cm-min-btn">
+                    1 ₾ მხარდაჭერა
+                </a>
+            </div>
+        `;
+
+        document.body.appendChild(backdrop);
+        document.body.style.overflow = 'hidden';
+
+        requestAnimationFrame(() => backdrop.classList.add('cm-show'));
+
+        const closeCard = () => {
+            backdrop.classList.remove('cm-show');
+            document.body.style.overflow = '';
+            setTimeout(() => {
+                if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+            }, 350);
+        };
+
+        document.getElementById('cm-min-close').addEventListener('click', closeCard);
+        document.getElementById('cm-min-btn').addEventListener('click', closeCard);
+
+        // ბარათის გარეთ, დაბლარულ ფონზე დაჭერითაც იხურება
+        backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) closeCard();
+        });
+    }
+
+    setTimeout(showCard, SHOW_DELAY_MS);
+})();
