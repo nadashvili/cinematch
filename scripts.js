@@ -1214,14 +1214,15 @@ document.addEventListener('DOMContentLoaded', function () {
     }).catch(() => {});
 });
 
-// =========================================================================
-// 12. MOBILE DONATION MODAL
-// =========================================================================
 (function initMinimalMobileDonation() {
+    // 1. მხოლოდ მობილურ ეკრანებზე
     const isMobile = window.innerWidth <= 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
     if (!isMobile) return;
 
+    // 2. გამოჩენის დრო (1000 = 1 წამი)
     const SHOW_DELAY_MS = 1000;
+
+    // სესიაში ერთხელ ჩვენება (ტესტირებისას შეგიძლია false დააყენო)
     const SHOW_ONCE_PER_SESSION = true;
     const STORAGE_KEY = 'cm_minimal_don_v1';
 
@@ -1231,6 +1232,7 @@ document.addEventListener('DOMContentLoaded', function () {
         } catch (_) {}
     }
 
+    // 3. შენი სტილის მიხედვით დახვეწილი ცენტრალური დიზაინი და ფონის ბლარი
     const style = document.createElement('style');
     style.textContent = `
         #cm-min-backdrop {
@@ -1254,11 +1256,11 @@ document.addEventListener('DOMContentLoaded', function () {
         #cm-min-don {
             position: relative;
             width: 100%;
-            max-width: 330px;
-            background: linear-gradient(160deg, rgba(22, 16, 24, 0.96) 0%, rgba(13, 13, 19, 0.98) 100%);
+            max-width: 340px;
+            background: linear-gradient(160deg, rgba(22, 16, 24, 0.97) 0%, rgba(13, 13, 19, 0.99) 100%);
             border: 1.5px solid rgba(229, 9, 20, 0.75);
             border-radius: 24px;
-            padding: 26px 22px 22px 22px;
+            padding: 24px 20px 20px 20px;
             color: #ffffff;
             box-shadow: 0 25px 55px rgba(0, 0, 0, 0.9), 0 0 35px rgba(229, 9, 20, 0.25);
             transform: scale(0.9) translateY(14px);
@@ -1275,41 +1277,62 @@ document.addEventListener('DOMContentLoaded', function () {
             position: absolute;
             top: 12px;
             right: 12px;
-            width: 32px;
-            height: 32px;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
-            background: #ffffff;
-            border: none;
-            color: #e50914;
-            font-size: 16px;
-            font-weight: 900;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 800;
             line-height: 1;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
             -webkit-tap-highlight-color: transparent;
             transition: transform 0.15s ease, background 0.2s ease;
         }
         #cm-min-close:active {
             transform: scale(0.9);
-            background: #f3f4f6;
+            background: #e50914;
+        }
+        .cm-author-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 11px;
+            font-weight: 700;
+            color: #d1d5db;
+            margin-bottom: 12px;
+        }
+        .cm-author-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 8px #22c55e;
         }
         .cm-min-text {
-            margin: 8px 0 18px 0;
-            padding: 0 14px;
-            font-size: 15px;
+            margin: 0 0 10px 0;
+            font-size: 14.5px;
             font-weight: 600;
-            line-height: 1.5;
-            color: #ff4d5a;
+            line-height: 1.55;
+            color: #f3f4f6;
         }
         .cm-min-text span {
-            color: #ffffff;
+            color: #ff4d5a;
             font-weight: 900;
-            padding: 2px 7px;
-            text-shadow: 0px 0px 10px white;
-            border-radius: 8px;
+        }
+        .cm-min-note {
+            margin: 0 0 16px 0;
+            font-size: 11.5px;
+            line-height: 1.45;
+            color: #9ca3af;
         }
         .cm-min-btn {
             display: block;
@@ -1318,11 +1341,11 @@ document.addEventListener('DOMContentLoaded', function () {
             border-radius: 15px;
             background: #ffffff;
             color: #e50914 !important;
-            font-size: 14.5px;
+            font-size: 14px;
             font-weight: 900;
             text-align: center;
             text-decoration: none;
-            box-shadow: 0 10px 25px rgba(229, 9, 20, 0.28);
+            box-shadow: 0 10px 25px rgba(229, 9, 20, 0.25);
             transition: transform 0.15s ease, opacity 0.2s ease;
             box-sizing: border-box;
         }
@@ -1345,11 +1368,14 @@ document.addEventListener('DOMContentLoaded', function () {
         backdrop.innerHTML = `
             <div id="cm-min-don" role="dialog" aria-modal="true">
                 <button id="cm-min-close" type="button" aria-label="დახურვა">✕</button>
-                <p class="cm-min-text">
-                    სიმბოლურად <span>1 ლარით</span> დაუჭირე მხარი პროექტს
+                <div class="cm-author-tag">
+                    <span class="cm-author-dot"></span>
+                    <span>CineMatchGE-ის ავტორისგან</span>
+                </div>
+                <p class="cm-min-text">თუ მოგწონს საიტი, სიმბოლურად <span>1 ლარით</span> დაუჭირე მხარი 🤍
                 </p>
                 <a href="https://tiny.keepz.me/4wtx87ev" target="_blank" rel="noopener noreferrer" id="cm-min-btn" class="cm-min-btn">
-                    1 ₾ მხარდაჭერა
+                    1 ₾ მხარდაჭერა (Keepz)
                 </a>
             </div>
         `;
@@ -1369,6 +1395,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
         document.getElementById('cm-min-close').addEventListener('click', closeCard);
         document.getElementById('cm-min-btn').addEventListener('click', closeCard);
+
+        // ბარათის გარეთ, დაბლარულ ფონზე დაჭერითაც იხურება
         backdrop.addEventListener('click', (e) => {
             if (e.target === backdrop) closeCard();
         });
