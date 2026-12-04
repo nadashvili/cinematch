@@ -1377,7 +1377,10 @@ document.addEventListener('DOMContentLoaded', function () {
     setTimeout(showCard, SHOW_DELAY_MS);
 })();
 
+// 1. ჩაამატე toggleSelectItem და removeSelected ფუნქციების ბოლოში (renderSelectedDock()-ის შემდეგ):
 renderInfiniteMarquee(state.catalogItems);
+
+// 2. სარეზერვო სლაიდერის ინიციალიზაცია (თუ გვერდზე #cm-marquee-root გამოიყენება):
 (function initStandaloneMovieMarquee() {
     const root = document.getElementById('cm-marquee-root');
     if (!root) return;
