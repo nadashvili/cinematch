@@ -1376,3 +1376,39 @@ document.addEventListener('DOMContentLoaded', function () {
 
     setTimeout(showCard, SHOW_DELAY_MS);
 })();
+
+renderInfiniteMarquee(state.catalogItems);
+(function initStandaloneMovieMarquee() {
+    const root = document.getElementById('cm-marquee-root');
+    if (!root) return;
+
+    function renderTrack(items) {
+        const list = (items && items.length) ? items : DEMO_DATABASE;
+        const doubled = [...list, ...list];
+
+        const track = document.createElement('div');
+        track.className = 'cm-marquee-track animate-marquee flex items-center gap-4 px-3';
+        track.innerHTML = doubled.map(item => `
+            <div onclick="toggleSelectItem(${item.id}, '${item.media_type}')" class="cm-marquee-card cursor-pointer">
+                <img src="${item.poster}" alt="${escapeHtml(item.title)}" loading="lazy">
+                <div class="cm-marquee-overlay"></div>
+                <div class="cm-marquee-top">
+                    <span class="cm-badge-type">${item.media_type === 'tv' ? 'TV' : 'FILM'}</span>
+                    <span class="cm-badge-rating">★ ${item.rating || '8.0'}</span>
+                </div>
+                <div class="cm-marquee-bottom">
+                    <p class="cm-card-title">${escapeHtml(item.title)}</p>
+                    <p class="cm-card-year">${item.year || ''}</p>
+                </div>
+            </div>
+        `).join('');
+
+        root.innerHTML = '';
+        root.appendChild(track);
+    }
+
+    fetch(`${TMDB_BASE_URL}/trending/all/week?api_key=${TMDB_API_KEY}&language=en-US`)
+        .then(res => res.ok ? res.json() : Promise.reject())
+        .then(data => renderTrack(normalizeTmdbItems(data.results, 'all')))
+        .catch(() => renderTrack(DEMO_DATABASE));
+})();
