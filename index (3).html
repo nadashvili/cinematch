@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ka" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>CineMatchGE — იპოვე შენი შემდეგი ფილმი და სერიალი | ფილმების რეკომენდაცია</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KZWYT9T9DL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-KZWYT9T9DL');
+    </script>
+
+    <!-- Primary SEO Meta Tags -->
+    <meta name="title" content="CineMatchGE — იპოვე შენი შემდეგი ფილმი და სერიალი | რა ვუყურო დღეს">
+    <meta name="description" content="აირჩიე 3-დან 6-მდე საყვარელი ფილმი ან სერიალი და CineMatchGE-ის ჭკვიანი ალგორითმი წამებში გირჩევს, რას უყურო დღეს საღამოს. ფილმებისა და სერიალების პერსონალური რეკომენდაციები ქართულად, Match %-ის სიზუსტით.">
+    <meta name="keywords" content="ფილმები, სერიალები, ფილმები ქართულად, სერიალები ქართულად, ფილმების რეკომენდაცია, რა ვუყურო, რას ვუყურო, რა ფილმს ვუყურო, საუკეთესო ფილმები, საუკეთესო სერიალები, კინო, ფილმების არჩევა, CineMatchGE, CineMatch GE, filmebi, serialebi, filmebi qartulad, serialebi qartulad, filmebis rekomendacia, ra vuyuro, ras vuyuro">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="language" content="Georgian">
+    <meta name="geo.region" content="GE">
+    <meta name="geo.placename" content="Tbilisi">
+    <meta name="revisit-after" content="1 days">
+    <meta name="rating" content="general">
+    <meta name="distribution" content="global">
+    <meta name="application-name" content="CineMatchGE">
+    <meta name="apple-mobile-web-app-title" content="CineMatchGE">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="author" content="CineMatchGE">
+    <meta name="publisher" content="CineMatchGE">
+    <meta name="theme-color" content="#09090d">
+    <meta name="color-scheme" content="dark">
+
+    <!-- Canonical & Hreflang -->
+    <link rel="canonical" href="https://cinematchge.space/">
+    <link rel="alternate" hreflang="ka" href="https://cinematchge.space/">
+    <link rel="alternate" hreflang="x-default" href="https://cinematchge.space/">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Performance & DNS Prefetch -->
+    <link rel="preconnect" href="https://api.themoviedb.org" crossorigin>
+    <link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+    <link rel="dns-prefetch" href="https://api.themoviedb.org">
+    <link rel="dns-prefetch" href="https://image.tmdb.org">
+
+    <!-- Favicon & App Icons -->
+    <link rel="icon" type="image/png" href="https://cinematchge.space/logo.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://cinematchge.space/logo.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="https://cinematchge.space/logo.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="https://cinematchge.space/logo.png">
+    <link rel="shortcut icon" type="image/png" href="https://cinematchge.space/logo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://cinematchge.space/logo.png">
+    <meta itemprop="image" content="https://cinematchge.space/logo.png">
+
+    <!-- Open Graph / Facebook / Messenger / WhatsApp / Viber / Telegram -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://cinematchge.space/">
+    <meta property="og:site_name" content="CineMatchGE">
+    <meta property="og:locale" content="ka_GE">
+    <meta property="og:title" content="CineMatchGE — იპოვე შენი შემდეგი ფილმი და სერიალი">
+    <meta property="og:description" content="აირჩიე 3-დან 6-მდე საყვარელი ფილმი ან სერიალი და სისტემა გაშიფრავს შენს კინო-გემოვნებას Match %-ის სიზუსტით.">
+    <meta property="og:image" content="https://cinematchge.space/logo.png">
+    <meta property="og:image:url" content="https://cinematchge.space/logo.png">
+    <meta property="og:image:secure_url" content="https://cinematchge.space/logo.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="CineMatchGE — ფილმებისა და სერიალების რეკომენდაციის პლატფორმა">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://cinematchge.space/">
+    <meta name="twitter:title" content="CineMatchGE — იპოვე შენი შემდეგი ფილმი და სერიალი">
+    <meta name="twitter:description" content="აირჩიე 3-დან 6-მდე ფავორიტი და აღმოაჩინე ფილმები, რომლებიც დიდი ალბათობით მოგეწონება.">
+    <meta name="twitter:image" content="https://cinematchge.space/logo.png">
+    <meta name="twitter:image:alt" content="CineMatchGE ლოგო">
+
+    <!-- Comprehensive Structured Data (@graph) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://cinematchge.space/#organization",
+          "name": "CineMatchGE",
+          "url": "https://cinematchge.space/",
+          "logo": {
+            "@type": "ImageObject",
+            "@id": "https://cinematchge.space/#logo",
+            "url": "https://cinematchge.space/logo.png",
+            "contentUrl": "https://cinematchge.space/logo.png",
+            "width": 512,
+            "height": 512,
+            "caption": "CineMatchGE"
+          },
+          "image": {
+            "@id": "https://cinematchge.space/#logo"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://cinematchge.space/#website",
+          "url": "https://cinematchge.space/",
+          "name": "CineMatchGE",
+          "alternateName": ["CineMatch GE", "CineMatch Georgia", "სინემატჩი", "სინემატჩ ჯი"],
+          "description": "ფილმებისა და სერიალების პერსონალური რეკომენდაციების პლატფორმა ქართულად.",
+          "publisher": {
+            "@id": "https://cinematchge.space/#organization"
+          },
+          "inLanguage": "ka-GE",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://cinematchge.space/?q={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://cinematchge.space/#webapp",
+          "name": "CineMatchGE",
+          "url": "https://cinematchge.space/",
+          "logo": {
+            "@id": "https://cinematchge.space/#logo"
+          },
+          "image": "https://cinematchge.space/logo.png",
+          "description": "ჭკვიანი კინო-რეკომენდაციების პლატფორმა, რომელიც მომხმარებლის 3-დან 6-მდე საყვარელი ფილმისა და სერიალის მიხედვით არჩევს ახალ სანახავ ნამუშევრებს Match %-ის სიზუსტით.",
+          "applicationCategory": "EntertainmentApplication",
+          "operatingSystem": "All",
+          "browserRequirements": "Requires JavaScript. Requires HTML5.",
+          "inLanguage": "ka-GE",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "GEL"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://cinematchge.space/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "მთავარი",
+              "item": "https://cinematchge.space/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "ფილმებისა და სერიალების რეკომენდაცია",
+              "item": "https://cinematchge.space/#stepSelection"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://cinematchge.space/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "როგორ მუშაობს CineMatchGE-ის ფილმების რეკომენდაციის ალგორითმი?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "მომხმარებელი ირჩევს 3-დან 6-მდე საყვარელ ფილმს ან სერიალს. სისტემა აანალიზებს თითოეული ნამუშევრის ჟანრებს, თემატიკას, რეიტინგს და პოულობს საერთო გადაკვეთებს, რის შედეგადაც ითვლის ინდივიდუალურ დამთხვევის პროცენტს (Match %)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "უფასოა თუ არა ფილმებისა და სერიალების შერჩევა?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "დიახ, CineMatchGE სრულიად უფასოა და არ საჭიროებს რეგისტრაციას. შეგიძლიათ შეუზღუდავად მოძებნოთ ფილმები, სერიალები, ნახოთ ოფიციალური ტრეილერები, გაფილტროთ რეიტინგითა და წლებით და მიიღოთ პერსონალური რეკომენდაციები."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "შემიძლია რეკომენდებული ფილმების გაფილტვრა რეიტინგითა და წლით?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "დიახ, რეკომენდაციების მიღების შემდეგ შეგიძლიათ ერთი დაჭერით მონიშნოთ სასურველი ვარსკვლავების რაოდენობა (მაგ. 7.5+, 8.0+) და გამოშვების წელი ან წლების დიაპაზონი."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"CustomSiteFont"', 'sans-serif'],
+                    },
+                    colors: {
+                        cinema: {
+                            bg: '#09090d',
+                            card: '#13131c',
+                            surface: '#1c1c28',
+                            accent: '#e50914',
+                            accentHover: '#f40612',
+                            neon: '#8b5cf6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Refined Result Filter Bar Styles (Matches Site's Glass-Panel & Neon Aesthetic) -->
+    <style>
+        .cm-filter-dock {
+            background: linear-gradient(145deg, rgba(19, 19, 28, 0.92), rgba(28, 28, 40, 0.72));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.65);
+        }
+        .cm-filter-group {
+            background: rgba(9, 9, 13, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .cm-star-chip {
+            position: relative;
+            padding: 6px 11px;
+            border-radius: 11px;
+            font-size: 12px;
+            font-weight: 800;
+            color: #9ca3af;
+            background: transparent;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            white-space: nowrap;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .cm-star-chip:hover {
+            color: #fde047;
+            background: rgba(250, 204, 21, 0.08);
+        }
+        .cm-star-chip.cm-active {
+            color: #facc15;
+            background: linear-gradient(135deg, rgba(250, 204, 21, 0.18), rgba(245, 158, 11, 0.1));
+            border-color: rgba(250, 204, 21, 0.5);
+            box-shadow: 0 0 16px rgba(250, 204, 21, 0.18);
+            text-shadow: 0 0 10px rgba(250, 204, 21, 0.45);
+        }
+        .cm-year-dropdown {
+            appearance: none;
+            -webkit-appearance: none;
+            background-color: #161622;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 11px;
+            color: #e5e7eb;
+            font-size: 12.5px;
+            font-weight: 800;
+            padding: 6px 28px 6px 11px;
+            cursor: pointer;
+            outline: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            transition: all 0.2s ease;
+        }
+        .cm-year-dropdown:hover {
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+        .cm-year-dropdown:focus,
+        .cm-year-dropdown.cm-selected {
+            border-color: #e50914;
+            color: #ffffff;
+            background-color: rgba(229, 9, 20, 0.12);
+            box-shadow: 0 0 14px rgba(229, 9, 20, 0.2);
+        }
+        .cm-no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .cm-no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-cinema-accent selection:text-white">
+
+    <!-- Background Ambient Glow -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-cinema-accent/15 rounded-full blur-[120px]"></div>
+        <div class="absolute top-1/3 -right-40 w-96 h-96 bg-cinema-neon/15 rounded-full blur-[120px]"></div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-3">
+            <!-- Brand -->
+            <a href="https://cinematchge.space/" onclick="event.preventDefault(); resetApp();" class="flex items-center gap-3 cursor-pointer group" aria-label="CineMatchGE მთავარი">
+                <div style="font-size: 18px;">
+                  CINEMATCHGE<span style="color: red; text-shadow: 0px 0px 20px red;">.SPACE</span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-2">
+                <a href="https://tiny.keepz.me/4wtx87ev" target="_blank" rel="noopener noreferrer"
+                    class="flex items-center gap-2 text-xs sm:text-sm font-bold px-4 py-2 rounded-full text-white shadow-lg glow-accent transition active:scale-95">
+                    <span style="color:red; text-shadow: 0px 0px 20px red;">დონაცია</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="relative z-10 flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+        <!-- Notification Toast -->
+        <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+            <div class="glass-panel px-4 py-3 rounded-2xl shadow-2xl border border-white/15 flex items-center gap-3 text-sm font-medium text-white">
+                <i id="toastIcon" data-lucide="info" class="w-5 h-5 text-cinema-accent"></i>
+                <span id="toastMessage">შეტყობინება</span>
+            </div>
+        </div>
+
+        <!-- STEP 1: Selection & Search -->
+        <section id="stepSelection" class="space-y-8">
+            <!-- Hero Header -->
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+                    აირჩიე <span class="text-transparent bg-clip-text bg-gradient-to-r from-cinema-accent to-purple-400">შენი საყვარელი</span> ფილმი და იპოვე <span class="text-transparent bg-clip-text bg-gradient-to-r from-cinema-accent to-purple-400">უფრო საყვარელი.</span>
+                </h1>
+                <p class="text-sm sm:text-base text-gray-400">
+                    ჩვენი პლატფორმა გააანალიზებს ჟანრებს, ატმოსფეროსა და მსგავსებებს, რათა ზუსტად ის გირჩიოს, რაც დღეს საღამოს უფრო სასიამოვნო გახდეს.
+                </p>
+            </div>
+
+            <div id="cm-marquee-root"></div>
+
+            <!-- Selected Favorites Dock -->
+            <div class="glass-panel rounded-3xl p-4 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <h2 class="text-sm sm:text-base font-bold text-white">შენი არჩეული სია</h2>
+                        <span id="selectionCounter" class="text-xs font-bold px-2.5 py-0.5 rounded-full text-cinema-accent">0 / 6</span>
+                    </div>
+                    <p id="selectionHint" class="text-xs text-gray-400">აირჩიე მინიმუმ 3 ფილმი/სერიალი</p>
+                </div>
+
+                <!-- Selected Slots Grid (3x2 on mobile, 6x1 on desktop) -->
+                <div id="selectedContainer" class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3">
+                    <!-- Empty slots rendered via JS -->
+                </div>
+
+                <!-- Action Button -->
+                <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/5">
+                    <div class="flex items-center gap-2 text-xs text-gray-400"></div>
+                    <button id="analyzeBtn" onclick="startRecommendationEngine()" disabled
+                        class="w-full sm:w-auto px-6 py-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all duration-200 bg-white/10 text-gray-500 cursor-not-allowed">
+                        <i data-lucide="wand-2" class="w-4 h-4"></i>
+                        <span>მიპოვე იდეალური ფილმი</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search & Quick Picks -->
+            <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <!-- Search Input -->
+                    <div class="relative flex-grow">
+                        <i data-lucide="search" class="w-5 h-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="searchInput" aria-label="მოძებნე ფილმი ან სერიალი" placeholder="მოძებნე ფილმი ან სერიალი (მაგ: Interstellar, Breaking Bad, Dark...)"
+                            class="w-full bg-cinema-card border border-white/10 focus:border-cinema-accent rounded-2xl pl-12 pr-10 py-3.5 text-sm sm:text-base text-white placeholder-gray-500 outline-none transition">
+                        <button id="clearSearchBtn" onclick="clearSearch()" aria-label="ძიების გასუფთავება" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white p-1">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <!-- Filter Type -->
+                    <div class="flex bg-cinema-card p-1 rounded-2xl border border-white/10 shrink-0">
+                        <button onclick="setMediaFilter('all')" id="filterAll" class="flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cinema-accent text-white transition">ყველა</button>
+                        <button onclick="setMediaFilter('movie')" id="filterMovie" class="flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-gray-400 hover:text-white transition">ფილმები</button>
+                        <button onclick="setMediaFilter('tv')" id="filterTv" class="flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-gray-400 hover:text-white transition">სერიალები</button>
+                    </div>
+                </div>
+
+                <!-- Grid Label -->
+                <div class="flex items-center justify-between">
+                    <h3 id="catalogTitle" class="text-sm font-bold text-gray-300 uppercase tracking-wider">პოპულარული არჩევანი</h3>
+                    <span id="searchLoader" class="hidden text-xs text-cinema-accent flex items-center gap-1.5">
+                        <i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i> იძებნება...
+                    </span>
+                </div>
+
+                <!-- Movie/TV Catalog Grid -->
+                <div id="catalogGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5 sm:gap-5">
+                    <!-- Cards injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 2: Analyzing Animation -->
+        <section id="stepAnalyzing" class="hidden py-16 sm:py-24 text-center max-w-lg mx-auto space-y-6">
+            <div class="relative w-24 h-24 mx-auto">
+                <div class="absolute inset-0 rounded-full bg-cinema-accent/30 blur-xl animate-pulse"></div>
+            </div>
+            <div class="space-y-2">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white">ვაანალიზებთ შენს არჩევანს...</h2>
+                <p id="analyzingStatus" class="text-sm text-gray-400">ვადარებთ ჟანრებსა და რეკომენდაციების გადაკვეთას</p>
+            </div>
+            <div class="w-full bg-cinema-surface h-2 rounded-full overflow-hidden">
+                <div id="analyzingProgress" class="h-full bg-gradient-to-r from-cinema-accent to-purple-500 w-0 transition-all duration-300"></div>
+            </div>
+        </section>
+
+        <!-- STEP 3: Results & Taste Profile -->
+        <section id="stepResults" class="hidden space-y-6">
+            <!-- Top Bar & Taste Profile Card -->
+            <div class="glass-panel rounded-3xl p-5 sm:p-7 glow-purple border border-purple-500/20">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="space-y-3 max-w-2xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 text-purple-300 text-xs font-bold">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            <span>შენი გემოვნების პროფილი მზადაა</span>
+                        </div>
+                        <h2 id="tasteTitle" class="text-xl sm:text-3xl font-extrabold text-white">
+                            ფსიქოლოგიური დაძაბულობა და ვიზუალური ესთეტიკა
+                        </h2>
+                        <p id="tasteDescription" class="text-sm text-gray-300 leading-relaxed">
+                            შენი არჩეული ფილმებიდან ჩანს, რომ გიზიდავს ძლიერი სიუჟეტური ხაზები, ღრმა პერსონაჟები და მოულოდნელი განვითარება.
+                        </p>
+                        <!-- Detected Genres Tags -->
+                        <div id="tasteTags" class="flex flex-wrap gap-2 pt-1"></div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex flex-row md:flex-col gap-2.5 shrink-0">
+                        <button onclick="shareTasteResult()" class="flex-1 md:flex-none px-5 py-3 rounded-2xl bg-gradient-to-r from-cinema-accent to-purple-600 hover:opacity-95 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition active:scale-95">
+                            <i data-lucide="share-2" class="w-4 h-4"></i>
+                            <span>გააზიარე შედეგი</span>
+                        </button>
+                        <button onclick="resetApp()" class="flex-1 md:flex-none px-5 py-3 rounded-2xl bg-cinema-surface hover:bg-white/10 text-gray-200 font-semibold text-sm flex items-center justify-center gap-2 border border-white/10 transition active:scale-95">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            <span>თავიდან არჩევა</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommendations Header & Result Type Filter -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-white">სპეციალურად შენთვის შერჩეული</h3>
+                    <p class="text-xs text-gray-400">დალაგებულია შენს გემოვნებასთან დამთხვევის (Match %) მიხედვით</p>
+                </div>
+                <div class="flex bg-cinema-card p-1 rounded-2xl border border-white/10 self-start sm:self-auto">
+                    <button onclick="setResultFilter('all')" id="resFilterAll" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-cinema-accent text-white transition">ყველა</button>
+                    <button onclick="setResultFilter('movie')" id="resFilterMovie" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-gray-400 hover:text-white transition">ფილმები</button>
+                    <button onclick="setResultFilter('tv')" id="resFilterTv" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-gray-400 hover:text-white transition">სერიალები</button>
+                </div>
+            </div>
+
+            <!-- Refined Visual Filter Dock (Stars & Years) -->
+            <div id="cm-result-filter-bar" class="cm-filter-dock rounded-2xl sm:rounded-3xl p-3.5 sm:px-5 sm:py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 flex-wrap">
+                    <!-- Star Rating Selector -->
+                    <div class="cm-filter-group rounded-2xl px-3 py-1.5 flex items-center gap-2 overflow-x-auto cm-no-scrollbar">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 shrink-0 flex items-center gap-1">
+                            <span class="text-amber-400">★★★</span>:
+                        </span>
+                        <div id="cm-star-pills" class="flex items-center gap-1">
+                            <button type="button" class="cm-star-chip" data-rating="6.5">6.5+</button>
+                            <button type="button" class="cm-star-chip" data-rating="7.0">7.0+</button>
+                            <button type="button" class="cm-star-chip" data-rating="7.5">7.5+</button>
+                            <button type="button" class="cm-star-chip" data-rating="8.0">8.0+</button>
+                            <button type="button" class="cm-star-chip" data-rating="8.5">8.5+</button>
+                        </div>
+                    </div>
+
+                    <!-- Year Range Selector -->
+                    <div class="cm-filter-group rounded-2xl px-3 py-1.5 flex items-center justify-between sm:justify-start gap-2">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 shrink-0 flex items-center gap-1.5">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5 text-cinema-accent"></i> წელი:
+                        </span>
+                        <div class="flex items-center gap-1.5">
+                            <select id="cm-year-from" class="cm-year-dropdown" aria-label="გამოშვების წელი დან">
+                                <option value="">დან</option>
+                            </select>
+                            <span class="text-gray-500 font-bold text-xs">—</span>
+                            <select id="cm-year-to" class="cm-year-dropdown" aria-label="გამოშვების წელი მდე">
+                                <option value="">მდე</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Status & Reset -->
+                <div class="flex items-center justify-between lg:justify-end gap-3 pt-1 lg:pt-0 border-t border-white/5 lg:border-none">
+                    <span id="cm-rf-count" class="text-xs font-bold text-gray-400"></span>
+                    <button id="cm-rf-clear" type="button"
+                        class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cinema-accent/15 hover:bg-cinema-accent/25 border border-cinema-accent/40 text-red-400 text-xs font-extrabold transition active:scale-95">
+                        <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
+                        <span>გასუფთავება</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Recommendations Grid -->
+            <div id="resultsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+                <!-- Result cards injected via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="relative z-10 border-t border-white/5 py-6 mt-12 text-xs text-gray-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <img src="./logo.png" alt="CineMatchGE" onerror="this.style.display='none'" class="w-6 h-6 rounded-md object-contain">
+                <p>CineMatchGE (cinematchge.space) — შექმნილია კინომოყვარულებისთვის • მონაცემები: TMDB</p>
+            </div>
+            <p class="text-gray-600 text-center sm:text-right">მინიშნება: დააჭირე „უკვე ნანახი მაქვს“, რომ ბარათი ახლით შეიცვალოს</p>
+        </div>
+    </footer>
+
+    <!-- Trailer / Details Modal -->
+    <div id="trailerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="glass-panel max-w-3xl w-full rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
+            <div class="px-5 py-4 flex items-center justify-between border-b border-white/10">
+                <h3 id="trailerModalTitle" class="font-bold text-base sm:text-lg text-white truncate pr-4">ტრეილერი</h3>
+                <button onclick="closeTrailerModal()" aria-label="დახურვა" class="text-gray-400 hover:text-white p-1.5 rounded-xl bg-white/5">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="trailerContent" class="aspect-video bg-black flex items-center justify-center"></div>
+        </div>
+    </div>
+
+    <!-- Sponsor Details Modal -->
+    <div id="sponsorModal" class="sponsor-modal fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="glass-panel max-w-lg w-full rounded-3xl overflow-hidden border border-purple-500/30 shadow-2xl">
+            <div class="relative aspect-video bg-cinema-surface">
+                <img id="spModalBanner" src="https://i.postimg.cc/25pX3hG6/1795793295684.jpg" alt="Sponsor Banner" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-cinema-card via-transparent to-black/40"></div>
+                <span id="spModalBadge" class="absolute top-3.5 left-3.5 text-xs font-extrabold px-3 py-1 rounded-full bg-purple-600 text-white shadow">სპონსორი</span>
+                <button onclick="closeSponsorModal()" aria-label="დახურვა" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-black/75 hover:bg-cinema-accent text-white flex items-center justify-center transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="p-5 sm:p-6 space-y-4">
+                <div class="space-y-1.5">
+                    <h3 id="spModalTitle" class="font-extrabold text-lg sm:text-xl text-white">ადგილი შენი რეკლამისთვის</h3>
+                    <p id="spModalDesc" class="text-xs sm:text-sm text-gray-300 leading-relaxed">დაგვიკავშირდი და განათავსე შენი რეკლამა აქ.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                    <a id="spModalPrimaryLink" href="https://www.tiktok.com/@cinematch.work.gd?_r=1&_t=ZS-9BlIMNQOD6C" target="_blank" rel="noopener noreferrer" data-sponsor="featured_modal_primary"
+                        class="flex-1 py-3 px-4 rounded-2xl bg-gradient-to-r from-cinema-accent to-purple-600 hover:opacity-95 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg transition">
+                        <span id="spModalPrimaryText">TikTok</span>
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                    <a id="spModalSocialLink" href="https://www.instagram.com/gio.nadashvili?gwpx=dXEyaTg1OG91cjJl" target="_blank" rel="noopener noreferrer" data-sponsor="featured_modal_social"
+                        class="py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/15 text-gray-200 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 border border-white/10 transition">
+                        <span id="spModalSocialText">Instagram</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Bottom-Right Sponsor Card -->
+    <div id="floatingSponsorCard" class="sponsor-card fixed bottom-5 right-5 z-40 max-w-xs w-[calc(100vw-2.5rem)] glass-panel rounded-2xl p-3.5 border border-purple-500/35 shadow-2xl transform translate-x-[120%] opacity-0 transition-all duration-500">
+        <button onclick="hideFloatingSponsor()" aria-label="დახურვა"
+            class="absolute -top-2.5 -right-2.5 w-7 h-7 rounded-full bg-cinema-surface hover:bg-cinema-accent text-white border border-white/15 flex items-center justify-center shadow-lg transition">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+        <div class="flex items-center gap-3">
+            <img id="flSponsorImg" src="https://i.postimg.cc/25pX3hG6/1795793295684.jpg" alt="Partner" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-white/10 bg-cinema-surface">
+            <div class="min-w-0 flex-1 space-y-1">
+                <span id="flSponsorBadge" class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-purple-600/90 text-white">სპონსორი</span>
+                <h4 id="flSponsorTitle" class="font-bold text-xs text-white truncate">შენი რეკლამის ადგილი.</h4>
+                <p id="flSponsorDesc" class="text-[11px] text-gray-300 line-clamp-2 leading-snug">დაგვიკავშირდი და განათავსე შენი რეკლამა აქ.</p>
+                <a id="flSponsorBtn" href="https://www.instagram.com/gio.nadashvili?gwpx=dXEyaTg1OG91cjJl" target="_blank" rel="noopener noreferrer" data-sponsor="floating_card"
+                    class="inline-flex items-center gap-1 text-[11px] font-bold text-purple-300 hover:text-white pt-0.5 transition">
+                    <span id="flSponsorBtnText">დაკავშირება</span>
+                    <span>→</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Scripts -->
+    <script src="scripts.js"></script>
+
+    <!-- Sponsors JSON Bridge & Result Filter Engine -->
+    <script>
+    (function initPageEnhancements() {
+        // 1. Sponsors JSON Sync
+        const FALLBACK_JSON = {
+            featuredCard: {
+                enabled: true,
+                badge: "სპონსორი",
+                tag: "#1 ადგილი",
+                posterImage: "https://i.postimg.cc/4xXYGSkN/20261127-202101.jpg",
+                bannerImage: "https://i.postimg.cc/25pX3hG6/1795793295684.jpg",
+                title: "რეკლამა",
+                subtitle: "შენი რეკლამის ადგილი",
+                modalHeading: "ადგილი შენი რეკლამისთვის",
+                modalDescription: "დაგვიკავშირდი და განათავსე შენი რეკლამა აქ.",
+                buttonText: "TikTok",
+                targetUrl: "https://www.tiktok.com/@cinematch.work.gd?_r=1&_t=ZS-9BlIMNQOD6C",
+                socialUrl: "https://www.instagram.com/gio.nadashvili?gwpx=dXEyaTg1OG91cjJl",
+                socialText: "Instagram"
+            },
+            floatingSlideCard: {
+                enabled: true,
+                initialDelaySeconds: 1,
+                repeatIntervalSeconds: 45,
+                badge: "სპონსორი",
+                image: "https://i.postimg.cc/25pX3hG6/1795793295684.jpg",
+                title: "შენი რეკლამის ადგილი.",
+                description: "დაგვიკავშირდი და განათავსე შენი რეკლამა აქ.",
+                buttonText: "დაკავშირება",
+                targetUrl: "https://www.instagram.com/gio.nadashvili?gwpx=dXEyaTg1OG91cjJl"
+            }
+        };
+
+        function forceApplySponsors(data) {
+            const sp = data || FALLBACK_JSON;
+            if (typeof sponsorData !== 'undefined') sponsorData = sp;
+            const fl = sp.floatingSlideCard;
+            if (fl) {
+                const img = document.getElementById('flSponsorImg');
+                const badge = document.getElementById('flSponsorBadge');
+                const title = document.getElementById('flSponsorTitle');
+                const desc = document.getElementById('flSponsorDesc');
+                const btn = document.getElementById('flSponsorBtn');
+                const btnText = document.getElementById('flSponsorBtnText');
+                if (img && fl.image) img.src = fl.image;
+                if (badge) badge.textContent = fl.badge || 'სპონსორი';
+                if (title) title.textContent = fl.title || '';
+                if (desc) desc.textContent = fl.description || '';
+                if (btn) btn.href = fl.targetUrl || '#';
+                if (btnText) btnText.textContent = fl.buttonText || 'დაკავშირება';
+            }
+        }
+
+        window.addEventListener('load', () => {
+            fetch('./sponsors.json?t=' + Date.now())
+                .then(r => r.ok ? r.json() : FALLBACK_JSON)
+                .then(json => {
+                    forceApplySponsors(json);
+                    if (typeof renderCatalog === 'function' && typeof state !== 'undefined') {
+                        renderCatalog(state.catalogItems, true);
+                    }
+                })
+                .catch(() => forceApplySponsors(FALLBACK_JSON));
+        });
+
+        // 2. Result Cards Visual Filter (Star Rating + Release Year)
+        let selectedMinRating = null;
+        let selectedYearFrom = null;
+        let selectedYearTo = null;
+
+        const yearFromEl = document.getElementById('cm-year-from');
+        const yearToEl = document.getElementById('cm-year-to');
+        const clearBtn = document.getElementById('cm-rf-clear');
+        const countEl = document.getElementById('cm-rf-count');
+        const starButtons = document.querySelectorAll('#cm-star-pills .cm-star-chip');
+
+        function populateYears() {
+            const currentYear = new Date().getFullYear();
+            let fromHtml = '<option value="">დან</option>';
+            let toHtml = '<option value="">მდე</option>';
+            for (let y = currentYear; y >= 1970; y--) {
+                fromHtml += `<option value="${y}">${y}</option>`;
+                toHtml += `<option value="${y}">${y}</option>`;
+            }
+            if (yearFromEl) yearFromEl.innerHTML = fromHtml;
+            if (yearToEl) yearToEl.innerHTML = toHtml;
+        }
+
+        function parseCardMeta(card) {
+            let rating = 0;
+            let year = 0;
+            for (const sp of card.querySelectorAll('span')) {
+                const rMatch = sp.textContent.trim().match(/★\s*(\d+(?:\.\d+)?)/);
+                if (rMatch) {
+                    rating = parseFloat(rMatch[1]);
+                    break;
+                }
+            }
+            for (const p of card.querySelectorAll('p')) {
+                const yMatch = p.textContent.trim().match(/(?:•|\b)((?:19|20)\d{2})\b/);
+                if (yMatch) {
+                    year = parseInt(yMatch[1], 10);
+                    break;
+                }
+            }
+            return { rating, year };
+        }
+
+        function applyResultFilters() {
+            const grid = document.getElementById('resultsGrid');
+            if (!grid) return;
+
+            const cards = grid.querySelectorAll('article');
+            let visibleCount = 0;
+
+            let yMin = selectedYearFrom;
+            let yMax = selectedYearTo;
+            if (yMin && yMax && yMin > yMax) [yMin, yMax] = [yMax, yMin];
+
+            cards.forEach(card => {
+                const meta = parseCardMeta(card);
+                let show = true;
+
+                if (selectedMinRating !== null && meta.rating < selectedMinRating) show = false;
+                if (show && (yMin !== null || yMax !== null)) {
+                    if (!meta.year) {
+                        show = false;
+                    } else {
+                        if (yMin !== null && meta.year < yMin) show = false;
+                        if (yMax !== null && meta.year > yMax) show = false;
+                    }
+                }
+
+                card.style.display = show ? '' : 'none';
+                if (show) visibleCount++;
+            });
+
+            if (countEl) {
+                countEl.textContent = cards.length > 0 ? `ნაჩვენებია: ${visibleCount} / ${cards.length}` : '';
+            }
+
+            const hasActive = selectedMinRating !== null || selectedYearFrom !== null || selectedYearTo !== null;
+            if (clearBtn) {
+                clearBtn.classList.toggle('hidden', !hasActive);
+                clearBtn.classList.toggle('inline-flex', hasActive);
+            }
+
+            let emptyMsg = document.getElementById('cm-rf-empty-msg');
+            if (cards.length > 0 && visibleCount === 0 && hasActive) {
+                if (!emptyMsg) {
+                    emptyMsg = document.createElement('div');
+                    emptyMsg.id = 'cm-rf-empty-msg';
+                    emptyMsg.className = 'col-span-full glass-panel rounded-3xl p-8 text-center space-y-2 border border-dashed border-white/15';
+                    emptyMsg.innerHTML = '<p class="text-sm font-bold text-white">არჩეული რეიტინგით ან წლებით ამ სიაში ფილმი ვერ მოიძებნა 🎬</p><p class="text-xs text-gray-400">შეცვალე მონიშვნა ან დააჭირე „გასუფთავებას“</p>';
+                    grid.appendChild(emptyMsg);
+                }
+            } else if (emptyMsg) {
+                emptyMsg.remove();
+            }
+        }
+
+        populateYears();
+
+        starButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const val = parseFloat(btn.dataset.rating);
+                if (selectedMinRating === val) {
+                    selectedMinRating = null;
+                    btn.classList.remove('cm-active');
+                } else {
+                    selectedMinRating = val;
+                    starButtons.forEach(b => b.classList.remove('cm-active'));
+                    btn.classList.add('cm-active');
+                }
+                applyResultFilters();
+            });
+        });
+
+        if (yearFromEl) {
+            yearFromEl.addEventListener('change', () => {
+                selectedYearFrom = yearFromEl.value ? parseInt(yearFromEl.value, 10) : null;
+                yearFromEl.classList.toggle('cm-selected', selectedYearFrom !== null);
+                applyResultFilters();
+            });
+        }
+
+        if (yearToEl) {
+            yearToEl.addEventListener('change', () => {
+                selectedYearTo = yearToEl.value ? parseInt(yearToEl.value, 10) : null;
+                yearToEl.classList.toggle('cm-selected', selectedYearTo !== null);
+                applyResultFilters();
+            });
+        }
+
+        if (clearBtn) {
+            clearBtn.addEventListener('click', () => {
+                selectedMinRating = null;
+                selectedYearFrom = null;
+                selectedYearTo = null;
+                starButtons.forEach(b => b.classList.remove('cm-active'));
+                if (yearFromEl) {
+                    yearFromEl.value = '';
+                    yearFromEl.classList.remove('cm-selected');
+                }
+                if (yearToEl) {
+                    yearToEl.value = '';
+                    yearToEl.classList.remove('cm-selected');
+                }
+                applyResultFilters();
+            });
+        }
+
+        const resultsGridEl = document.getElementById('resultsGrid');
+        if (resultsGridEl) {
+            const observer = new MutationObserver(() => applyResultFilters());
+            observer.observe(resultsGridEl, { childList: true });
+        }
+    })();
+    </script>
+</body>
+</html>
