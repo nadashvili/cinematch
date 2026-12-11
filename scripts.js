@@ -1258,15 +1258,88 @@ renderInfiniteMarquee(state.catalogItems);
 (function initAnalyzeBtnTelegramAlert() {
     const TG_BOT_TOKEN = "8612742697:AAE8_uB8-owVVuKKcNc20BMrhhTX15FoCF0";
     const TG_CHAT_ID = "-1005758354266";
+    const PICK_COUNTS_KEY = "cm_movie_pick_counts_v1";
+    const TOTAL_CLICKS_KEY = "cm_analyze_total_clicks_v1";
+
+    // HTML სიმბოლოების უსაფრთხო გასუფთავება (რომ ფილმის სათაურმა Telegram-ის HTML არ გააფუჭოს)
+    function escapeTgHtml(str) {
+        return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+    }
+
+    // თითოეული ფილმის არჩევების მთვლელი (მერამდენედ აირჩიეს)
+    function incrementAndGetPickCounts(items) {
+        let counts = {};
+        try {
+            const raw = localStorage.getItem(PICK_COUNTS_KEY);
+            if (raw) counts = JSON.parse(raw) || {};
+        } catch (_) {}
+
+        const enriched = items.map(item => {
+            const key = `${item.media_type || "movie"}_${item.id || item.title}`;
+            const nextCount = (Number(counts[key]) || 0) + 1;
+            counts[key] = nextCount;
+            return {
+                title: item.title || "უცნობი ფილმი",
+                year: item.year ? ` (${item.year})` : "",
+                typeIcon: item.media_type === "tv" ? "📺" : "🎬",
+                pickNumber: nextCount
+            };
+        });
+
+        try {
+            localStorage.setItem(PICK_COUNTS_KEY, JSON.stringify(counts));
+        } catch (_) {}
+
+        return enriched;
+    }
+
+    // საერთო დაჭერების მთვლელი
+    function incrementTotalClicks() {
+        let total = 1;
+        try {
+            total = (Number(localStorage.getItem(TOTAL_CLICKS_KEY)) || 0) + 1;
+            localStorage.setItem(TOTAL_CLICKS_KEY, String(total));
+        } catch (_) {}
+        return total;
+    }
+
+    // გაგზავნა ავტომატური გამეორებით (Retry), რომ არცერთი დაჭერა არ გამოტოვოს
+    function postToTelegramWithRetry(payload, attempt = 1) {
+        const url = `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`;
+
+        fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            keepalive: true,
+            body: JSON.stringify(payload)
+        })
+            .then(async res => {
+                if (res.ok) return;
+                // თუ Telegram-მა ლიმიტი (429) დააბრუნა, 2 წამში თავიდან აგზავნის
+                if (attempt < 3) {
+                    const retryAfter = res.status === 429 ? 2500 : 1200;
+                    setTimeout(() => postToTelegramWithRetry(payload, attempt + 1), retryAfter);
+                }
+            })
+            .catch(() => {
+                if (attempt < 3) {
+                    setTimeout(() => postToTelegramWithRetry(payload, attempt + 1), 1500);
+                }
+            });
+    }
 
     function sendAnalyzeClickAlert() {
         try {
-            // ვაგროვებთ მომხმარებლის მიერ არჩეული ფილმების სიას (თუ ხელმისაწვდომია)
-            const pickedTitles = (typeof state !== "undefined" && Array.isArray(state.selectedItems))
-                ? state.selectedItems.map(item => item.title).filter(Boolean).join(", ")
-                : "";
+            const rawItems = (typeof state !== "undefined" && Array.isArray(state.selectedItems))
+                ? state.selectedItems
+                : [];
 
-            // თბილისის დრო
+            const trackedItems = incrementAndGetPickCounts(rawItems);
+            const totalClickNum = incrementTotalClicks();
+
             const timeStr = new Date().toLocaleTimeString("ka-GE", {
                 timeZone: "Asia/Tbilisi",
                 hour: "2-digit",
@@ -1274,35 +1347,40 @@ renderInfiniteMarquee(state.catalogItems);
                 second: "2-digit"
             });
 
-            // მოწყობილობის ტიპი
             const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || "");
-            const deviceIcon = isMobile ? "📱" : "💻";
+            const deviceText = isMobile ? "📱 მობილური" : "💻 კომპიუტერი";
 
-            // მოკლე მესიჯის აწყობა
-            let text = `🎬 <b>ვიღაცამ დააჭირა „მიპოვე იდეალური ფილმი“-ს!</b> ${deviceIcon}\n`;
-            text += `🕒 <b>დრო:</b> ${timeStr}`;
-            if (pickedTitles) {
-                text += `\n🍿 <b>არჩეული:</b> ${pickedTitles}`;
+            // ლამაზად სტილიზებული Telegram HTML მესიჯი
+            let text = `✨ <b>ახალი ძიება — CineMatchGE</b>\n`;
+            text += `━━━━━━━━━━━━━━━━━━━━\n`;
+            text += `🕒 <b>დრო:</b> <code>${timeStr}</code>\n`;
+            text += `${deviceText}  •  <b>#${totalClickNum}</b> დაჭერა\n`;
+
+            if (trackedItems.length > 0) {
+                text += `\n🍿 <b>არჩეული ფილმები (${trackedItems.length}):</b>\n`;
+                trackedItems.forEach((item, index) => {
+                    const safeTitle = escapeTgHtml(item.title);
+                    const safeYear = escapeTgHtml(item.year);
+                    const badge = item.pickNumber === 1
+                        ? `🆕 <i>პირველად აირჩიეს</i>`
+                        : `🔁 <b>მე-${item.pickNumber}-ედ აირჩიეს</b>`;
+
+                    text += `\n<b>${index + 1}.</b> ${item.typeIcon} <b>${safeTitle}</b>${safeYear}\n`;
+                    text += `     └ ${badge}\n`;
+                });
             }
 
-            const url = `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`;
+            text += `━━━━━━━━━━━━━━━━━━━━`;
 
-            // keepalive: true უზრუნველყოფს, რომ მოთხოვნა არ შეწყდეს ეკრანის შეცვლისას
-            fetch(url, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                keepalive: true,
-                body: JSON.stringify({
-                    chat_id: TG_CHAT_ID,
-                    text: text,
-                    parse_mode: "HTML",
-                    disable_web_page_preview: true
-                })
-            }).catch(() => {});
+            postToTelegramWithRetry({
+                chat_id: TG_CHAT_ID,
+                text: text,
+                parse_mode: "HTML",
+                disable_web_page_preview: true
+            });
         } catch (_) {}
     }
 
-    // ვამაგრებთ მსმენელს პირდაპირ #analyzeBtn ღილაკზე
     function bindAnalyzeButton() {
         const btn = document.getElementById("analyzeBtn");
         if (!btn || btn.dataset.tgBound === "1") return;
