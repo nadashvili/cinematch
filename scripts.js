@@ -1251,7 +1251,7 @@ renderInfiniteMarquee(state.catalogItems);
 })();
 
 
-
+                // ჩასვი ეს კოდი პირდაპირ შენს scripts.js-ში (ან index.html-ის <script> ბლოკის ბოლოში)
 (function initAnalyzeBtnTelegramAlert() {
     const TG_BOT_TOKEN = "8612742697:AAE8_uB8-owVVuKKcNc20BMrhhTX15FoCF0";
     const TG_CHAT_ID = "-1005758354266";
