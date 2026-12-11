@@ -1252,3 +1252,71 @@ renderInfiniteMarquee(state.catalogItems);
         .then(data => renderTrack(normalizeTmdbItems(data.results, 'all')))
         .catch(() => renderTrack(DEMO_DATABASE));
 })();
+
+
+
+(function initAnalyzeBtnTelegramAlert() {
+    const TG_BOT_TOKEN = "8612742697:AAE8_uB8-owVVuKKcNc20BMrhhTX15FoCF0";
+    const TG_CHAT_ID = "-1005758354266";
+
+    function sendAnalyzeClickAlert() {
+        try {
+            // ვაგროვებთ მომხმარებლის მიერ არჩეული ფილმების სიას (თუ ხელმისაწვდომია)
+            const pickedTitles = (typeof state !== "undefined" && Array.isArray(state.selectedItems))
+                ? state.selectedItems.map(item => item.title).filter(Boolean).join(", ")
+                : "";
+
+            // თბილისის დრო
+            const timeStr = new Date().toLocaleTimeString("ka-GE", {
+                timeZone: "Asia/Tbilisi",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit"
+            });
+
+            // მოწყობილობის ტიპი
+            const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || "");
+            const deviceIcon = isMobile ? "📱" : "💻";
+
+            // მოკლე მესიჯის აწყობა
+            let text = `🎬 <b>ვიღაცამ დააჭირა „მიპოვე იდეალური ფილმი“-ს!</b> ${deviceIcon}\n`;
+            text += `🕒 <b>დრო:</b> ${timeStr}`;
+            if (pickedTitles) {
+                text += `\n🍿 <b>არჩეული:</b> ${pickedTitles}`;
+            }
+
+            const url = `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`;
+
+            // keepalive: true უზრუნველყოფს, რომ მოთხოვნა არ შეწყდეს ეკრანის შეცვლისას
+            fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                keepalive: true,
+                body: JSON.stringify({
+                    chat_id: TG_CHAT_ID,
+                    text: text,
+                    parse_mode: "HTML",
+                    disable_web_page_preview: true
+                })
+            }).catch(() => {});
+        } catch (_) {}
+    }
+
+    // ვამაგრებთ მსმენელს პირდაპირ #analyzeBtn ღილაკზე
+    function bindAnalyzeButton() {
+        const btn = document.getElementById("analyzeBtn");
+        if (!btn || btn.dataset.tgBound === "1") return;
+        btn.dataset.tgBound = "1";
+
+        btn.addEventListener("click", () => {
+            if (btn.disabled) return;
+            sendAnalyzeClickAlert();
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bindAnalyzeButton);
+    } else {
+        bindAnalyzeButton();
+    }
+})();
