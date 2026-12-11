@@ -1,6 +1,3 @@
-// =========================================================================
-// 1. CONFIGURATION & CONSTANTS
-// =========================================================================
 const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
 const TMDB_IMG_BASE = 'https://image.tmdb.org/t/p/w500';
 const TMDB_API_KEY = '1c872eeebf4c7b5fd548ee63e8ea00fe';
