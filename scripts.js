@@ -1401,84 +1401,152 @@ renderInfiniteMarquee(state.catalogItems);
 
 
 
-(function initMovieSeriesAnimeFilter() {
-    // 1. ვამატებთ "ანიმე" ღილაკს მთავარ კატალოგშიც და შედეგების ფილტრშიც
+
+
+
+
+ (function initMovieSeriesAnimeFilter() {
+    const ANIMATION_GENRE_ID = 16;
+
+    function applyRedScrollBar(bar) {
+        if (!bar) return;
+        bar.classList.remove('flex-wrap', 'no-scrollbar');
+        bar.classList.add('flex', 'flex-nowrap', 'items-center', 'gap-1', 'cinematch-scroll-bar');
+        bar.style.overflowX = 'auto';
+        bar.style.scrollbarColor = '#e50914 rgba(255, 255, 255, 0.08)';
+        bar.style.scrollbarWidth = 'thin';
+    }
+
+    // 1. ვამატებთ "ანიმე" და "ანიმაცია" ღილაკებს იმავე კონტეინერში (წითელი სქროლბარით)
     function injectAnimeFilterButtons() {
-        // ა) მთავარი კატალოგის ფილტრები (#filterTv-ის გვერდით)
+        // ა) მთავარი კატალოგის ფილტრები (#filterTv-ის კონტეინერში)
         const filterTvBtn = document.getElementById('filterTv');
-        if (filterTvBtn && !document.getElementById('filterAnime')) {
-            const animeBtn = document.createElement('button');
-            animeBtn.id = 'filterAnime';
-            animeBtn.type = 'button';
-            animeBtn.textContent = 'ანიმე';
-            animeBtn.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-gray-400 hover:text-white transition';
-            animeBtn.onclick = () => window.setMediaFilter('anime');
-            filterTvBtn.parentElement.appendChild(animeBtn);
+        if (filterTvBtn && filterTvBtn.parentElement) {
+            const bar = filterTvBtn.parentElement;
+            applyRedScrollBar(bar);
+
+            bar.querySelectorAll('button').forEach(btn => {
+                btn.classList.remove('flex-1');
+                btn.classList.add('whitespace-nowrap', 'shrink-0', 'px-3');
+            });
+
+            if (!document.getElementById('filterAnime')) {
+                const animeBtn = document.createElement('button');
+                animeBtn.id = 'filterAnime';
+                animeBtn.type = 'button';
+                animeBtn.textContent = 'ანიმე';
+                animeBtn.className = 'sm:flex-none px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-gray-400 hover:text-white transition whitespace-nowrap shrink-0';
+                animeBtn.onclick = () => window.setMediaFilter('anime');
+                bar.appendChild(animeBtn);
+            }
+
+            if (!document.getElementById('filterAnimation')) {
+                const animBtn = document.createElement('button');
+                animBtn.id = 'filterAnimation';
+                animBtn.type = 'button';
+                animBtn.textContent = 'ანიმაცია';
+                animBtn.className = 'sm:flex-none px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-gray-400 hover:text-white transition whitespace-nowrap shrink-0';
+                animBtn.onclick = () => window.setMediaFilter('animation');
+                bar.appendChild(animBtn);
+            }
         }
 
-        // ბ) შედეგების გვერდის ფილტრები (#resFilterTv-ის გვერდით)
+        // ბ) შედეგების გვერდის ფილტრები (#resFilterTv-ის კონტეინერში)
         const resFilterTvBtn = document.getElementById('resFilterTv');
-        if (resFilterTvBtn && !document.getElementById('resFilterAnime')) {
-            const resAnimeBtn = document.createElement('button');
-            resAnimeBtn.id = 'resFilterAnime';
-            resAnimeBtn.type = 'button';
-            resAnimeBtn.textContent = 'ანიმე';
-            resAnimeBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold text-gray-400 hover:text-white transition';
-            resAnimeBtn.onclick = () => window.setResultFilter('anime');
-            resFilterTvBtn.parentElement.appendChild(resAnimeBtn);
+        if (resFilterTvBtn && resFilterTvBtn.parentElement) {
+            const resBar = resFilterTvBtn.parentElement;
+            applyRedScrollBar(resBar);
+
+            resBar.querySelectorAll('button').forEach(btn => {
+                btn.classList.remove('flex-1');
+                btn.classList.add('whitespace-nowrap', 'shrink-0', 'px-3');
+            });
+
+            if (!document.getElementById('resFilterAnime')) {
+                const resAnimeBtn = document.createElement('button');
+                resAnimeBtn.id = 'resFilterAnime';
+                resAnimeBtn.type = 'button';
+                resAnimeBtn.textContent = 'ანიმე';
+                resAnimeBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold text-gray-400 hover:text-white transition whitespace-nowrap shrink-0';
+                resAnimeBtn.onclick = () => window.setResultFilter('anime');
+                resBar.appendChild(resAnimeBtn);
+            }
+
+            if (!document.getElementById('resFilterAnimation')) {
+                const resAnimBtn = document.createElement('button');
+                resAnimBtn.id = 'resFilterAnimation';
+                resAnimBtn.type = 'button';
+                resAnimBtn.textContent = 'ანიმაცია';
+                resAnimBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold text-gray-400 hover:text-white transition whitespace-nowrap shrink-0';
+                resAnimBtn.onclick = () => window.setResultFilter('animation');
+                resBar.appendChild(resAnimBtn);
+            }
         }
     }
 
-    // 2. ვამოწმებთ, არის თუ არა ნამუშევარი ანიმე (TMDB Genre ID 16 + იაპონური წარმოშობა/სტილი)
+    function getItemGenres(item) {
+        if (!item) return [];
+        if (Array.isArray(item.genre_ids)) return item.genre_ids;
+        if (Array.isArray(item.genres)) {
+            return item.genres.map(g => (typeof g === 'object' ? g.id : g));
+        }
+        return [];
+    }
+
+    // 2. ზოგადი ანიმაცია (TMDB Genre ID 16) vs ანიმე (is_anime ან იაპონური ja + 16)
+    function isAnimationContent(item) {
+        return getItemGenres(item).includes(ANIMATION_GENRE_ID);
+    }
+
     function isAnimeContent(item) {
         if (!item) return false;
-        const genres = item.genres || item.genre_ids || [];
-        const hasAnimationGenre = genres.includes(16);
-        if (!hasAnimationGenre) return false;
-
-        // თუ original_language მოცემულია, ვამოწმებთ იაპონურს ან ზოგად ანიმაციას
-        if (item.original_language) {
-            return item.original_language === 'ja';
-        }
+        if (item.is_anime) return true;
+        if (!isAnimationContent(item)) return false;
+        if (item.original_language) return item.original_language === 'ja';
         return true;
     }
 
-    // 3. ვანახლებთ setMediaFilter-ს, რომ "ანიმე"-ს არჩევისას შესაბამისი ბაზა წამოიღოს
+    // 3. კატალოგის ფილტრის განახლება
     const originalSetMediaFilter = window.setMediaFilter;
     window.setMediaFilter = function (type) {
         if (typeof state !== 'undefined') state.mediaFilter = type;
 
-        ['all', 'movie', 'tv', 'anime'].forEach(t => {
+        ['all', 'movie', 'tv', 'anime', 'animation'].forEach(t => {
             const btn = document.getElementById(`filter${t.charAt(0).toUpperCase() + t.slice(1)}`);
             if (!btn) return;
             btn.className = t === type
-                ? 'flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cinema-accent text-white transition'
-                : 'flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-gray-400 hover:text-white transition';
+                ? 'sm:flex-none px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cinema-accent text-white transition whitespace-nowrap shrink-0'
+                : 'sm:flex-none px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-gray-400 hover:text-white transition whitespace-nowrap shrink-0';
         });
 
         const searchInput = document.getElementById('searchInput');
         const query = searchInput ? searchInput.value.trim() : '';
 
         if (type === 'anime') {
-            if (query) searchAnimeCatalog(query);
-            else loadTrendingAnimeCatalog();
+            if (query) searchCatalogByGenre(query, true);
+            else loadTrendingByGenre(true);
+        } else if (type === 'animation') {
+            if (query) searchCatalogByGenre(query, false);
+            else loadTrendingByGenre(false);
         } else if (typeof originalSetMediaFilter === 'function') {
             originalSetMediaFilter(type);
         }
     };
 
-    // ტრენდული ანიმეების ჩატვირთვა TMDB-დან
-    async function loadTrendingAnimeCatalog() {
+    async function loadTrendingByGenre(japaneseOnly) {
         const titleEl = document.getElementById('catalogTitle');
         const loader = document.getElementById('searchLoader');
-        if (titleEl) titleEl.textContent = 'პოპულარული ანიმეები';
+        if (titleEl) {
+            titleEl.textContent = japaneseOnly ? 'პოპულარული ანიმეები' : 'პოპულარული ანიმაციები';
+        }
         if (loader) loader.classList.remove('hidden');
 
         try {
             const apiKey = (typeof state !== 'undefined' && state.apiKey) ? state.apiKey : TMDB_API_KEY;
+            const langParam = japaneseOnly ? '&with_original_language=ja' : '';
             const [tvRes, mvRes] = await Promise.all([
-                fetch(`${TMDB_BASE_URL}/discover/tv?api_key=${apiKey}&with_genres=16&with_original_language=ja&sort_by=popularity.desc&page=1`),
-                fetch(`${TMDB_BASE_URL}/discover/movie?api_key=${apiKey}&with_genres=16&with_original_language=ja&sort_by=popularity.desc&page=1`)
+                fetch(`${TMDB_BASE_URL}/discover/tv?api_key=${apiKey}&with_genres=${ANIMATION_GENRE_ID}${langParam}&sort_by=popularity.desc&page=1`),
+                fetch(`${TMDB_BASE_URL}/discover/movie?api_key=${apiKey}&with_genres=${ANIMATION_GENRE_ID}${langParam}&sort_by=popularity.desc&page=1`)
             ]);
 
             const tvData = tvRes.ok ? await tvRes.json() : { results: [] };
@@ -1488,7 +1556,11 @@ renderInfiniteMarquee(state.catalogItems);
             const mvItems = typeof normalizeTmdbItems === 'function' ? normalizeTmdbItems(mvData.results, 'movie') : [];
 
             const combined = [...tvItems, ...mvItems]
-                .map(item => ({ ...item, is_anime: true, original_language: 'ja' }))
+                .map(item => ({
+                    ...item,
+                    genre_ids: Array.from(new Set([...getItemGenres(item), ANIMATION_GENRE_ID])),
+                    is_anime: japaneseOnly ? true : item.original_language === 'ja'
+                }))
                 .slice(0, 17);
 
             if (typeof state !== 'undefined') state.catalogItems = combined;
@@ -1501,11 +1573,12 @@ renderInfiniteMarquee(state.catalogItems);
         }
     }
 
-    // ანიმეს ძიება კონკრეტული სახელით
-    async function searchAnimeCatalog(query) {
+    async function searchCatalogByGenre(query, japaneseOnly) {
         const titleEl = document.getElementById('catalogTitle');
         const loader = document.getElementById('searchLoader');
-        if (titleEl) titleEl.textContent = `ანიმეს ძიება: "${query}"`;
+        if (titleEl) {
+            titleEl.textContent = japaneseOnly ? `ანიმეს ძიება: "${query}"` : `ანიმაციის ძიება: "${query}"`;
+        }
         if (loader) loader.classList.remove('hidden');
 
         try {
@@ -1513,14 +1586,18 @@ renderInfiniteMarquee(state.catalogItems);
             const res = await fetch(`${TMDB_BASE_URL}/search/multi?api_key=${apiKey}&query=${encodeURIComponent(query)}&language=en-US&include_adult=false`);
             const data = res.ok ? await res.json() : { results: [] };
 
-            const animeOnly = (data.results || []).filter(r =>
+            const filtered = (data.results || []).filter(r =>
                 (r.media_type === 'movie' || r.media_type === 'tv') &&
                 r.poster_path &&
-                (r.genre_ids || []).includes(16)
+                getItemGenres(r).includes(ANIMATION_GENRE_ID) &&
+                (!japaneseOnly || r.original_language === 'ja')
             );
 
             const normalized = typeof normalizeTmdbItems === 'function'
-                ? normalizeTmdbItems(animeOnly, 'all').map(i => ({ ...i, is_anime: true }))
+                ? normalizeTmdbItems(filtered, 'all').map(i => ({
+                    ...i,
+                    is_anime: japaneseOnly ? true : i.original_language === 'ja'
+                }))
                 : [];
 
             if (typeof state !== 'undefined') state.catalogItems = normalized;
@@ -1532,7 +1609,7 @@ renderInfiniteMarquee(state.catalogItems);
         }
     }
 
-    // 4. შედეგების გვერდის ფილტრაცია: ყველა / ფილმები / სერიალები / ანიმე
+    // 4. შედეგების გვერდის ფილტრაცია
     const originalSetResultFilter = window.setResultFilter;
     const originalUpdateResultFilterUI = window.updateResultFilterUI;
 
@@ -1540,12 +1617,12 @@ renderInfiniteMarquee(state.catalogItems);
         if (typeof originalUpdateResultFilterUI === 'function') {
             originalUpdateResultFilterUI();
         }
-        ['all', 'movie', 'tv', 'anime'].forEach(t => {
+        ['all', 'movie', 'tv', 'anime', 'animation'].forEach(t => {
             const btn = document.getElementById(`resFilter${t.charAt(0).toUpperCase() + t.slice(1)}`);
             if (!btn || typeof state === 'undefined') return;
             btn.className = t === state.resultFilter
-                ? 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-cinema-accent text-white transition'
-                : 'px-3.5 py-1.5 rounded-xl text-xs font-bold text-gray-400 hover:text-white transition';
+                ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-cinema-accent text-white transition whitespace-nowrap shrink-0'
+                : 'px-3 py-1.5 rounded-xl text-xs font-bold text-gray-400 hover:text-white transition whitespace-nowrap shrink-0';
         });
     };
 
@@ -1554,37 +1631,39 @@ renderInfiniteMarquee(state.catalogItems);
         state.resultFilter = type;
         window.updateResultFilterUI();
 
-        if (type === 'anime') {
-            renderAnimeOnlyResults();
+        if (type === 'anime' || type === 'animation') {
+            renderFilteredResults(type);
         } else if (typeof originalSetResultFilter === 'function') {
             originalSetResultFilter(type);
         }
     };
 
-    function renderAnimeOnlyResults() {
+    function renderFilteredResults(mode) {
         const grid = document.getElementById('resultsGrid');
         if (!grid || typeof state === 'undefined') return;
 
-        const animeResults = (state.recommendationsPool || [])
+        const predicate = mode === 'anime' ? isAnimeContent : isAnimationContent;
+        const label = mode === 'anime' ? 'ანიმე' : 'ანიმაცია';
+
+        const filteredResults = (state.recommendationsPool || [])
             .filter(item => !state.dismissedIds.has(`${item.media_type}_${item.id}`))
-            .filter(item => item.is_anime || isAnimeContent(item))
+            .filter(predicate)
             .slice(0, 9);
 
-        if (animeResults.length === 0) {
+        if (filteredResults.length === 0) {
             grid.innerHTML = `
                 <div class="col-span-full glass-panel rounded-3xl p-10 text-center space-y-3">
-                    <p class="text-base font-bold text-white">ამ შედეგებში ანიმე ვერ მოიძებნა ⛩️</p>
-                    <p class="text-xs text-gray-400">სცადე მთავარ გვერდზე 1-2 ანიმეს დამატება ან აირჩიე „ყველა“</p>
+                    <p class="text-base font-bold text-white">ამ შედეგებში ${label} ვერ მოიძებნა 🎬</p>
+                    <p class="text-xs text-gray-400">სცადე მთავარ გვერდზე 1-2 ${label} დამატება ან აირჩიე „ყველა“</p>
                     <button onclick="setResultFilter('all')" class="px-5 py-2.5 rounded-xl bg-cinema-accent text-white text-xs font-bold">ყველას ჩვენება</button>
                 </div>
             `;
             return;
         }
 
-        // დროებით ვანაცვლებთ pool-ს რომ სტანდარტულმა რენდერერმა დახატოს ბარათები
         const backupPool = state.recommendationsPool;
         const backupFilter = state.resultFilter;
-        state.recommendationsPool = animeResults;
+        state.recommendationsPool = filteredResults;
         state.resultFilter = 'all';
         if (typeof renderRecommendationResults === 'function') {
             renderRecommendationResults();
@@ -1593,7 +1672,6 @@ renderInfiniteMarquee(state.catalogItems);
         state.resultFilter = backupFilter;
     }
 
-    // ინიციალიზაცია DOM-ის ჩატვირთვისთანავე
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', injectAnimeFilterButtons);
     } else {
