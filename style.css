@@ -180,3 +180,30 @@
         font-weight: 600;
         color: #9ca3af;
     }
+
+.cinematch-scroll-bar {
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: #e50914 rgba(255, 255, 255, 0.08) !important;
+    padding-bottom: 6px;
+}
+
+.cinematch-scroll-bar::-webkit-scrollbar {
+    display: block !important;
+    height: 5px !important;
+}
+
+.cinematch-scroll-bar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-radius: 9999px;
+}
+
+.cinematch-scroll-bar::-webkit-scrollbar-thumb {
+    background: #e50914 !important;
+    border-radius: 9999px;
+}
+
+.cinematch-scroll-bar::-webkit-scrollbar-thumb:hover {
+    background: #ff1f2d !important;
+}
