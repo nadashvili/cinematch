@@ -486,3 +486,216 @@
 .cinematch-scroll-bar::-webkit-scrollbar-thumb:hover {
     background: #ff1f2d !important;
 }
+
+/* Cinematic interface refresh */
+body {
+    background:
+        radial-gradient(ellipse at 50% -18rem, rgba(229, 9, 20, 0.19), transparent 48rem),
+        radial-gradient(ellipse at 100% 38rem, rgba(124, 58, 237, 0.10), transparent 34rem),
+        #09090d;
+}
+
+.site-header {
+    background: rgba(9, 9, 13, 0.84);
+    border-bottom-color: rgba(255, 255, 255, 0.09);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.site-header-inner {
+    min-height: 4.5rem;
+}
+
+.site-brand {
+    letter-spacing: 0.045em;
+    font-weight: 900;
+    font-size: 0.98rem;
+}
+
+.site-donate {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: linear-gradient(135deg, rgba(229, 9, 20, 0.19), rgba(229, 9, 20, 0.06));
+    box-shadow: 0 6px 24px rgba(229, 9, 20, 0.14);
+}
+
+#stepSelection > .site-hero {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: none;
+    overflow: hidden;
+    padding: clamp(2.6rem, 8vw, 5.5rem) clamp(1.25rem, 5vw, 4rem);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 2rem;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(229, 9, 20, 0.22), transparent 48%),
+        linear-gradient(145deg, rgba(25, 20, 30, 0.96), rgba(13, 13, 19, 0.94) 56%, rgba(24, 16, 29, 0.96));
+    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.38), inset 0 1px rgba(255, 255, 255, 0.06);
+}
+
+#stepSelection > .site-hero::before {
+    content: "CINEMATCH  /  YOUR NEXT FAVORITE";
+    display: inline-flex;
+    margin-bottom: 1.3rem;
+    padding: 0.45rem 0.8rem;
+    border: 1px solid rgba(248, 113, 113, 0.28);
+    border-radius: 999px;
+    background: rgba(229, 9, 20, 0.1);
+    color: #fca5a5;
+    font: 800 0.67rem/1.2 system-ui, sans-serif;
+    letter-spacing: 0.16em;
+}
+
+#stepSelection > .site-hero::after {
+    position: absolute;
+    z-index: -1;
+    top: -9rem;
+    right: -8rem;
+    width: 25rem;
+    height: 25rem;
+    border: 1px solid rgba(255, 255, 255, 0.055);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2.5rem rgba(255, 255, 255, 0.018), 0 0 0 5rem rgba(255, 255, 255, 0.012);
+    content: "";
+    pointer-events: none;
+}
+
+#stepSelection > .site-hero h1 {
+    max-width: 56rem;
+    margin: 0 auto;
+    font-size: clamp(2.15rem, 6vw, 4.5rem);
+    line-height: 1.12;
+    text-wrap: balance;
+}
+
+#stepSelection > .site-hero p {
+    max-width: 43rem;
+    margin: 1.25rem auto 0;
+    color: #b6b5c3;
+    font-size: clamp(0.94rem, 1.6vw, 1.08rem);
+    line-height: 1.8;
+}
+
+#cm-marquee-root {
+    margin: -0.75rem -0.5rem 0;
+    border: 0;
+    background: transparent;
+}
+
+.selection-panel {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: linear-gradient(145deg, rgba(24, 24, 35, 0.94), rgba(14, 14, 21, 0.94));
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22), inset 0 1px rgba(255, 255, 255, 0.045);
+}
+
+.selection-panel #selectionCounter {
+    background: rgba(229, 9, 20, 0.12);
+    padding: 0.28rem 0.65rem;
+}
+
+#selectedContainer > div {
+    border-radius: 0.95rem;
+}
+
+.catalog-section {
+    padding-top: 0.75rem;
+}
+
+#searchInput {
+    border-color: rgba(255, 255, 255, 0.13);
+    background: rgba(19, 19, 28, 0.86);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.17);
+}
+
+#searchInput:focus {
+    border-color: rgba(248, 113, 113, 0.7);
+    box-shadow: 0 0 0 4px rgba(229, 9, 20, 0.12);
+}
+
+.catalog-controls > .flex:last-child {
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.catalog-heading {
+    color: #f4f1f5;
+    font-size: 0.82rem;
+    letter-spacing: 0.14em;
+}
+
+#catalogGrid > .catalog-card,
+#catalogGrid > .sponsor-catalog-card {
+    min-width: 0;
+    border-radius: 1.15rem;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.25);
+    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+#catalogGrid > .catalog-card:hover,
+#catalogGrid > .sponsor-catalog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 22px 40px rgba(0, 0, 0, 0.42), 0 0 24px rgba(229, 9, 20, 0.11);
+}
+
+#catalogGrid > .catalog-card img,
+#catalogGrid > .sponsor-catalog-card img {
+    filter: saturate(0.88);
+    transition: filter 260ms ease, transform 500ms ease;
+}
+
+#catalogGrid > .catalog-card:hover img,
+#catalogGrid > .sponsor-catalog-card:hover img {
+    filter: saturate(1.08);
+}
+
+#resultsGrid article {
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.26);
+}
+
+footer {
+    background: linear-gradient(180deg, transparent, rgba(15, 15, 22, 0.75));
+}
+
+@media (max-width: 639px) {
+    .site-header-inner {
+        min-height: 4rem;
+    }
+
+    .site-brand {
+        font-size: 0.78rem;
+    }
+
+    #stepSelection > .site-hero {
+        border-radius: 1.35rem;
+        padding: 2.4rem 1.15rem;
+    }
+
+    #stepSelection > .site-hero::before {
+        font-size: 0.58rem;
+        letter-spacing: 0.12em;
+    }
+
+    #stepSelection > .site-hero h1 {
+        font-size: clamp(2rem, 9vw, 2.8rem);
+    }
+
+    #stepSelection > .site-hero p {
+        margin-top: 0.9rem;
+        font-size: 0.9rem;
+        line-height: 1.65;
+    }
+
+    #cm-marquee-root {
+        margin-top: -0.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
