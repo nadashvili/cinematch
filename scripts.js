@@ -403,7 +403,7 @@ function renderCatalog(items, showNativeSponsorSlot = false) {
         <div onclick="openSponsorModal()"
             role="button" tabindex="0"
             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSponsorModal()}"
-            class="group relative bg-cinema-card rounded-2xl overflow-hidden border border-purple-500/40 hover:border-purple-400 transition-all duration-200 cursor-pointer select-none hover:-translate-y-1 flex flex-col justify-between">
+            class="sponsor-catalog-card group relative bg-cinema-card rounded-2xl overflow-hidden border border-purple-500/40 hover:border-purple-400 transition-all duration-200 cursor-pointer select-none hover:-translate-y-1 flex flex-col justify-between">
             <div class="aspect-[2/3] relative overflow-hidden bg-cinema-surface">
                 <img src="${fc.posterImage}" alt="${escapeHtml(fc.title)}" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
                 <div class="absolute inset-0 bg-gradient-to-t from-cinema-bg via-transparent to-black/40"></div>
@@ -439,7 +439,7 @@ function renderCatalog(items, showNativeSponsorSlot = false) {
             <div data-card-key="${cardKey}" onclick="toggleSelectItem(${item.id}, '${item.media_type}')"
                 role="button" tabindex="0"
                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSelectItem(${item.id}, '${item.media_type}')}"
-                class="group relative bg-cinema-card rounded-2xl overflow-hidden border transition-all duration-200 cursor-pointer select-none
+                class="catalog-card group relative bg-cinema-card rounded-2xl overflow-hidden border transition-all duration-200 cursor-pointer select-none
                 ${isSelected ? 'border-cinema-accent ring-2 ring-cinema-accent/40' : 'border-white/10 hover:border-white/25 hover:-translate-y-1'}">
                 <div class="aspect-[2/3] relative overflow-hidden bg-cinema-surface">
                     <img src="${item.poster}" alt="${escapeHtml(item.title)}" loading="lazy"
