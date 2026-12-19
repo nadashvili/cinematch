@@ -116,18 +116,6 @@ window.addEventListener('DOMContentLoaded', async () => {
     if (window.lucide) lucide.createIcons();
     renderSelectedDock();
     initWishlistSystem();
-    document.addEventListener('error', (event) => {
-        const img = event.target;
-        if (!(img instanceof HTMLImageElement) || img.dataset.fallbackApplied) return;
-        img.dataset.fallbackApplied = 'true';
-        img.src = './logo.png';
-    }, true);
-    document.addEventListener('keydown', (event) => {
-        if (event.key !== 'Escape') return;
-        closeSponsorModal();
-        closeTrailerModal();
-        closeWishlistModal();
-    });
 
     try {
         const res = await fetch('./sponsors.json?v=' + Date.now());
@@ -154,11 +142,9 @@ function showToast(msg, icon = 'info') {
     toastIcon.setAttribute('data-lucide', icon);
     if (window.lucide) lucide.createIcons();
 
-    toast.classList.remove('translate-y-24', 'opacity-0');
-    toast.classList.add('translate-y-0', 'opacity-100');
+    toast.classList.remove('-translate-y-24', 'opacity-0');
     setTimeout(() => {
-        toast.classList.remove('translate-y-0', 'opacity-100');
-        toast.classList.add('translate-y-24', 'opacity-0');
+        toast.classList.add('-translate-y-24', 'opacity-0');
     }, 3000);
 }
 
@@ -319,8 +305,6 @@ function renderInfiniteMarquee(items) {
         const typeTag = item.media_type === 'tv' ? 'TV' : 'FILM';
         return `
             <div onclick="toggleSelectItem(${item.id}, '${item.media_type}')"
-                role="button" tabindex="0"
-                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSelectItem(${item.id}, '${item.media_type}')}"
                 class="marquee-card group relative w-28 sm:w-32 md:w-36 aspect-[2/3] rounded-2xl overflow-hidden border shrink-0 cursor-pointer bg-cinema-surface shadow-xl
                 ${isSelected ? 'border-cinema-accent ring-2 ring-cinema-accent/50' : 'border-white/15 hover:border-cinema-accent/80'}">
                 <img src="${item.poster}" alt="${escapeHtml(item.title)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
@@ -401,9 +385,7 @@ function renderCatalog(items, showNativeSponsorSlot = false) {
 
     const nativeSponsorCardHtml = (showNativeSponsorSlot && fc && fc.enabled) ? `
         <div onclick="openSponsorModal()"
-            role="button" tabindex="0"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSponsorModal()}"
-            class="sponsor-catalog-card group relative bg-cinema-card rounded-2xl overflow-hidden border border-purple-500/40 hover:border-purple-400 transition-all duration-200 cursor-pointer select-none hover:-translate-y-1 flex flex-col justify-between">
+            class="group relative bg-cinema-card rounded-2xl overflow-hidden border border-purple-500/40 hover:border-purple-400 transition-all duration-200 cursor-pointer select-none hover:-translate-y-1 flex flex-col justify-between">
             <div class="aspect-[2/3] relative overflow-hidden bg-cinema-surface">
                 <img src="${fc.posterImage}" alt="${escapeHtml(fc.title)}" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
                 <div class="absolute inset-0 bg-gradient-to-t from-cinema-bg via-transparent to-black/40"></div>
@@ -437,9 +419,7 @@ function renderCatalog(items, showNativeSponsorSlot = false) {
         const cardKey = `${item.media_type}_${item.id}`;
         return `
             <div data-card-key="${cardKey}" onclick="toggleSelectItem(${item.id}, '${item.media_type}')"
-                role="button" tabindex="0"
-                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSelectItem(${item.id}, '${item.media_type}')}"
-                class="catalog-card group relative bg-cinema-card rounded-2xl overflow-hidden border transition-all duration-200 cursor-pointer select-none
+                class="group relative bg-cinema-card rounded-2xl overflow-hidden border transition-all duration-200 cursor-pointer select-none
                 ${isSelected ? 'border-cinema-accent ring-2 ring-cinema-accent/40' : 'border-white/10 hover:border-white/25 hover:-translate-y-1'}">
                 <div class="aspect-[2/3] relative overflow-hidden bg-cinema-surface">
                     <img src="${item.poster}" alt="${escapeHtml(item.title)}" loading="lazy"
@@ -775,8 +755,7 @@ function generateTasteProfileSummary() {
 function getWishlist() {
     try {
         const raw = localStorage.getItem(WISHLIST_STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
+        return raw ? JSON.parse(raw) : [];
     } catch (_) {
         return [];
     }

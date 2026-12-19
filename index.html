@@ -202,7 +202,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     
     <script>
-        if (window.tailwind) window.tailwind.config = {
+        tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
@@ -308,10 +308,10 @@
     </div>
 
     <!-- Header / Navbar -->
-    <header class="site-header sticky top-0 z-40 glass-panel border-b border-white/5">
-        <div class="site-header-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-3">
+    <header class="sticky top-0 z-40 glass-panel border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-3">
             <!-- Brand -->
-            <a href="https://cinematchge.space/" onclick="event.preventDefault(); resetApp();" class="site-brand flex items-center gap-3 cursor-pointer group" aria-label="CineMatchGE მთავარი">
+            <a href="https://cinematchge.space/" onclick="event.preventDefault(); resetApp();" class="flex items-center gap-3 cursor-pointer group" aria-label="CineMatchGE მთავარი">
                 <div style="font-size: 18px;">
                   CINEMATCHGE<span style="color: red; text-shadow: 0px 0px 20px red;">.SPACE</span>
                 </div>
@@ -319,7 +319,7 @@
 
             <div class="flex items-center gap-2">
                 <a href="https://tiny.keepz.me/4wtx87ev" target="_blank" rel="noopener noreferrer"
-                    class="site-donate flex items-center gap-2 text-xs sm:text-sm font-bold px-4 py-2 rounded-full text-white shadow-lg glow-accent transition active:scale-95">
+                    class="flex items-center gap-2 text-xs sm:text-sm font-bold px-4 py-2 rounded-full text-white shadow-lg glow-accent transition active:scale-95">
                     <span style="color:red; text-shadow: 0px 0px 20px red;">დონაცია</span>
                 </a>
             </div>
@@ -340,7 +340,7 @@
         <!-- STEP 1: Selection & Search -->
         <section id="stepSelection" class="space-y-8">
             <!-- Hero Header -->
-            <div class="site-hero text-center max-w-2xl mx-auto space-y-3">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
                 <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
                     აირჩიე <span class="text-transparent bg-clip-text bg-gradient-to-r from-cinema-accent to-purple-400">შენი საყვარელი</span> ფილმი და იპოვე <span class="text-transparent bg-clip-text bg-gradient-to-r from-cinema-accent to-purple-400">უფრო საყვარელი.</span>
                 </h1>
@@ -352,7 +352,7 @@
             <div id="cm-marquee-root"></div>
 
             <!-- Selected Favorites Dock -->
-            <div class="selection-panel glass-panel rounded-3xl p-4 sm:p-6 space-y-4">
+            <div class="glass-panel rounded-3xl p-4 sm:p-6 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                         <h2 class="text-sm sm:text-base font-bold text-white">შენი არჩეული სია</h2>
@@ -378,8 +378,8 @@
             </div>
 
             <!-- Search & Quick Picks -->
-            <div class="catalog-section space-y-4">
-                <div class="catalog-controls flex flex-col sm:flex-row gap-3">
+            <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row gap-3">
                     <!-- Search Input -->
                     <div class="relative flex-grow">
                         <i data-lucide="search" class="w-5 h-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
@@ -399,7 +399,7 @@
 
                 <!-- Grid Label -->
                 <div class="flex items-center justify-between">
-                    <h3 id="catalogTitle" class="catalog-heading text-sm font-bold text-gray-300 uppercase tracking-wider">პოპულარული არჩევანი</h3>
+                    <h3 id="catalogTitle" class="text-sm font-bold text-gray-300 uppercase tracking-wider">პოპულარული არჩევანი</h3>
                     <span id="searchLoader" class="hidden text-xs text-cinema-accent flex items-center gap-1.5">
                         <i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i> იძებნება...
                     </span>
