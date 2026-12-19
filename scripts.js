@@ -129,7 +129,17 @@ window.addEventListener('DOMContentLoaded', async () => {
     } catch (_) {}
 
     initFloatingSponsor();
-    loadInitialCatalog();
+    await loadInitialCatalog();
+
+    const initialQuery = new URLSearchParams(window.location.search).get('q')?.trim();
+    if (initialQuery) {
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.value = initialQuery;
+            document.getElementById('clearSearchBtn')?.classList.remove('hidden');
+            await searchMedia(initialQuery);
+        }
+    }
 });
 
 function showToast(msg, icon = 'info') {
@@ -307,7 +317,7 @@ function renderInfiniteMarquee(items) {
             <div onclick="toggleSelectItem(${item.id}, '${item.media_type}')"
                 class="marquee-card group relative w-28 sm:w-32 md:w-36 aspect-[2/3] rounded-2xl overflow-hidden border shrink-0 cursor-pointer bg-cinema-surface shadow-xl
                 ${isSelected ? 'border-cinema-accent ring-2 ring-cinema-accent/50' : 'border-white/15 hover:border-cinema-accent/80'}">
-                <img src="${item.poster}" alt="${escapeHtml(item.title)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <img src="${item.poster}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                 <div class="absolute inset-0 bg-gradient-to-t from-[#09090d] via-[#09090d]/25 to-black/30 opacity-90 group-hover:opacity-95 transition"></div>
                 <div class="absolute top-2 left-2 right-2 flex items-center justify-between gap-1">
                     <span class="text-[9px] font-extrabold tracking-wider px-1.5 py-0.5 rounded-md bg-black/65 backdrop-blur-md text-gray-200 border border-white/10">
@@ -387,7 +397,7 @@ function renderCatalog(items, showNativeSponsorSlot = false) {
         <div onclick="openSponsorModal()"
             class="group relative bg-cinema-card rounded-2xl overflow-hidden border border-purple-500/40 hover:border-purple-400 transition-all duration-200 cursor-pointer select-none hover:-translate-y-1 flex flex-col justify-between">
             <div class="aspect-[2/3] relative overflow-hidden bg-cinema-surface">
-                <img src="${fc.posterImage}" alt="${escapeHtml(fc.title)}" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                <img src="${fc.posterImage}" alt="${escapeHtml(fc.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
                 <div class="absolute inset-0 bg-gradient-to-t from-cinema-bg via-transparent to-black/40"></div>
                 <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between">
                     <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-purple-600/90 text-white shadow">
@@ -422,7 +432,7 @@ function renderCatalog(items, showNativeSponsorSlot = false) {
                 class="group relative bg-cinema-card rounded-2xl overflow-hidden border transition-all duration-200 cursor-pointer select-none
                 ${isSelected ? 'border-cinema-accent ring-2 ring-cinema-accent/40' : 'border-white/10 hover:border-white/25 hover:-translate-y-1'}">
                 <div class="aspect-[2/3] relative overflow-hidden bg-cinema-surface">
-                    <img src="${item.poster}" alt="${escapeHtml(item.title)}" loading="lazy"
+                    <img src="${item.poster}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async"
                         class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
                     <div class="absolute inset-0 bg-gradient-to-t from-cinema-bg via-transparent to-black/30"></div>
                     <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between">
@@ -540,7 +550,7 @@ function renderSelectedDock() {
         if (item) {
             slotsHtml += `
                 <div class="relative aspect-[2/3] rounded-xl overflow-hidden border border-cinema-accent/60 group bg-cinema-surface shadow-md">
-                    <img src="${item.poster}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover">
+                    <img src="${item.poster}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                     <button onclick="removeSelected(${i})" title="წაშლა"
                         class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/80 hover:bg-cinema-accent text-white flex items-center justify-center transition">
@@ -598,7 +608,7 @@ async function startRecommendationEngine() {
 
     document.getElementById('stepAnalyzing').classList.add('hidden');
     document.getElementById('stepResults').classList.remove('hidden');
-    document.title = 'შენი კინო-პროფილი და რეკომენდაციები | CineMatch GE';
+    updateShareMetadata();
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -840,7 +850,7 @@ function renderWishlistModalBody() {
         const typeLabel = item.media_type === 'tv' ? 'სერიალი' : 'ფილმი';
         return `
             <div style="display:flex; align-items:center; gap:12px; background:#1c1c28; border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:10px;">
-                <img src="${item.poster}" alt="${escapeHtml(item.title)}" style="width:48px; height:72px; border-radius:10px; object-fit:cover; flex-shrink:0; background:#09090d;">
+                <img src="${item.poster}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" style="width:48px; height:72px; border-radius:10px; object-fit:cover; flex-shrink:0; background:#09090d;">
                 <div style="flex:1; min-width:0;">
                     <div style="font-size:13.5px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(item.title)}</div>
                     <div style="font-size:11px; color:#9ca3af; margin-top:3px;">${typeLabel} • ${item.year} ${item.rating ? `• ★ ${item.rating}` : ''}</div>
@@ -967,7 +977,7 @@ function renderRecommendationResults() {
             <article class="glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-white/25 transition flex flex-col justify-between group">
                 <div>
                     <div class="relative aspect-[16/10] overflow-hidden bg-cinema-surface">
-                        <img src="${item.poster}" alt="${escapeHtml(item.title)}" loading="lazy"
+                        <img src="${item.poster}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async"
                             class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-cinema-card via-cinema-card/30 to-black/30"></div>
 
@@ -1094,12 +1104,12 @@ if (trailerModalEl) {
 async function shareTasteResult() {
     const topRec = state.recommendationsPool[0];
     const tasteTitle = document.getElementById('tasteTitle').textContent;
-    const shareText = `🎬 ჩემი კინო-პროფილი CineMatch GE-ზე:\n"${tasteTitle}"\n\n🔥 ტოპ რეკომენდაცია: ${topRec ? `${topRec.title} (${topRec.matchPct}% Match)` : ''}\n👉 შეამოწმე შენი გემოვნება: https://cinematchge.space`;
+    const shareText = `🎬 ჩემი კინო-დნმ გაიშიფრა CineMatchGE-ზე!\n"${tasteTitle}"\n\n🔥 ჩემთვის შერჩეული ფილმი: ${topRec ? `${topRec.title} (${topRec.matchPct}% Match)` : 'აღმოაჩინე შენი რეკომენდაციები'}\n👉 შეამოწმე შენიც: https://cinematchge.space`;
 
     if (navigator.share) {
         try {
             await navigator.share({
-                title: 'CineMatch GE — ჩემი კინო-გემოვნება',
+                title: 'ჩემი კინო-დნმ გაიშიფრა! | CineMatchGE',
                 text: shareText,
                 url: 'https://cinematchge.space/'
             });
@@ -1115,13 +1125,36 @@ async function shareTasteResult() {
     }
 }
 
+function updateShareMetadata() {
+    const topRec = state.recommendationsPool[0];
+    const tasteTitle = document.getElementById('tasteTitle').textContent.trim();
+    const description = topRec
+        ? `ჩემი კინო-გემოვნება: ${tasteTitle}. CineMatchGE-მა ჩემთვის ${topRec.title}-ის რეკომენდაცია გასცა. შეამოწმე შენი კინო-დნმ: cinematchge.space`
+        : `ჩემი კინო-გემოვნება: ${tasteTitle}. შეამოწმე შენი კინო-დნმ უფასოდ, რეგისტრაციის გარეშე — cinematchge.space`;
+    const title = `${tasteTitle} — ფილმების რეკომენდაცია | CineMatchGE`;
+
+    document.title = title;
+    document.querySelector('meta[name="title"]')?.setAttribute('content', title);
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', description);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', description);
+}
+
 function resetApp() {
     state.selectedItems = [];
     state.dismissedIds.clear();
     document.getElementById('stepResults').classList.add('hidden');
     document.getElementById('stepAnalyzing').classList.add('hidden');
     document.getElementById('stepSelection').classList.remove('hidden');
-    document.title = 'CineMatch GE — იპოვე შენი შემდეგი ფილმი და სერიალი | ფილმების რეკომენდაცია';
+    document.title = 'რას ვუყურო? ფილმების რეკომენდაცია | CineMatchGE';
+    document.querySelector('meta[name="title"]')?.setAttribute('content', 'რას ვუყურო? ფილმებისა და სერიალების რეკომენდაცია | CineMatchGE');
+    document.querySelector('meta[name="description"]')?.setAttribute('content', 'არ იცი, რას უყურო? აირჩიე 3–6 საყვარელი ფილმი ან სერიალი და CineMatchGE-ის კინო ალგორითმი შენს გემოვნებაზე მორგებულ რეკომენდაციებს უფასოდ შეგირჩევს — რეგისტრაციის გარეშე.');
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', 'რას ვუყურო? აღმოაჩინე შენი კინო-გემოვნება | CineMatchGE');
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', 'აირჩიე საყვარელი ფილმები და სერიალები — აღმოაჩინე პერსონალური რეკომენდაციები უფასოდ, რეგისტრაციის გარეშე.');
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', 'რას ვუყურო? აღმოაჩინე შენი კინო-გემოვნება | CineMatchGE');
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', 'აირჩიე საყვარელი ფილმები და სერიალები — აღმოაჩინე პერსონალური რეკომენდაციები უფასოდ.');
     renderSelectedDock();
     renderCatalog(state.catalogItems, true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1158,6 +1191,11 @@ document.addEventListener('click', (e) => {
     } else if (link.closest('.sponsor-card, .sponsor-modal, [data-sponsor]')) {
         trackGA('click_sponsor', {
             sponsor_name: link.dataset.sponsor || link.innerText.trim() || 'sponsor_link',
+            destination_url: link.href
+        });
+    } else if (link.hostname !== window.location.hostname) {
+        trackGA('click_external_link', {
+            link_text: link.innerText.trim() || 'external_link',
             destination_url: link.href
         });
     }
@@ -1227,7 +1265,7 @@ renderInfiniteMarquee(state.catalogItems);
         track.className = 'cm-marquee-track animate-marquee flex items-center gap-4 px-3';
         track.innerHTML = doubled.map(item => `
             <div onclick="toggleSelectItem(${item.id}, '${item.media_type}')" class="cm-marquee-card cursor-pointer">
-                <img src="${item.poster}" alt="${escapeHtml(item.title)}" loading="lazy">
+                <img src="${item.poster}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async">
                 <div class="cm-marquee-overlay"></div>
                 <div class="cm-marquee-top">
                     <span class="cm-badge-type">${item.media_type === 'tv' ? 'TV' : 'FILM'}</span>
