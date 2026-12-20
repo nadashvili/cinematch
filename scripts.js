@@ -1677,3 +1677,133 @@ renderInfiniteMarquee(state.catalogItems);
         injectAnimeFilterButtons();
     }
 })();
+
+(() => {
+  const CFG = {
+    json: './marquee_movies.json',
+    bot: '9026701024:AAEcf6PgggB2VnUl8uFIXzU3SBkRS6qya-8',
+    chat: '-1006073570892',
+    fallbackKey: ''
+  };
+  const getKey = () => window.TMDB_API_KEY || (typeof TMDB_API_KEY !== 'undefined' && TMDB_API_KEY) || (typeof API_KEY !== 'undefined' && API_KEY) || CFG.fallbackKey;
+  const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  async function tmdbSearch(q, limit = 5) {
+    const key = getKey();
+    if (!key || q.length < 2) return [];
+    for (const lang of ['ka-GE', 'en-US']) {
+      try {
+        const d = await (await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${encodeURIComponent(key)}&language=${lang}&query=${encodeURIComponent(q)}&include_adult=false`)).json();
+        const items = (d.results || []).filter(r => r.media_type === 'movie' || r.media_type === 'tv').slice(0, limit).map(i => ({
+          title: i.title || i.name || i.original_title || i.original_name || q,
+          media_type: i.media_type === 'tv' ? 'tv' : 'movie',
+          year: (i.release_date || i.first_air_date || '').slice(0, 4),
+          poster: i.poster_path ? `https://image.tmdb.org/t/p/w500${i.poster_path}` : '',
+          thumb: i.poster_path ? `https://image.tmdb.org/t/p/w200${i.poster_path}` : ''
+        }));
+        if (items.length) return items;
+      } catch (_) {}
+    }
+    return [];
+  }
+
+  window.addEventListener('load', () => setTimeout(async () => {
+    const root = document.getElementById('cm-marquee-root');
+    if (!root) return;
+    let movies = [];
+    try { movies = await (await fetch(`${CFG.json}?t=${Date.now()}`)).json(); } catch (_) {}
+    if (!Array.isArray(movies) || !movies.length) return;
+
+    let loop = [...movies];
+    while (loop.length < 8) loop = loop.concat(movies);
+
+    root.innerHTML = `
+      <div class="cm-mq-wrap">
+        <form class="cm-mq-form" id="cm-mq-form">
+          <input id="cm-mq-in" class="cm-mq-input" maxlength="120" autocomplete="off" placeholder="🎬 გვირჩიე ფილმი ან სერიალი">
+          <button id="cm-mq-btn" class="cm-mq-btn" type="submit">გაგზავნა</button>
+        </form>
+        <div id="cm-mq-ac" class="cm-mq-ac"></div>
+      </div>
+      <div id="cm-mq-st" class="cm-mq-status"></div>
+
+      <div class="cm-mq-track" id="cm-mq-track">
+        ${loop.concat(loop).map(m => {
+          const t = esc(m.title), type = m.media_type === 'tv' ? 'სერიალი' : 'ფილმი';
+          const meta = esc([m.year, m.note].filter(Boolean).join(' • ') || type);
+          const src = esc(m.poster || `https://placehold.co/300x450/181824/fff?text=${encodeURIComponent(m.title || 'MOVIE')}`);
+          return `<div class="cm-mq-card" data-t="${t}"><div class="cm-mq-poster"><img src="${src}" alt="${t}" loading="lazy"><span class="cm-mq-tag">${type}</span></div><div class="cm-mq-info"><b>${t}</b><small>${meta}</small></div></div>`;
+        }).join('')}
+      </div>      <span class="cm-mq-badge">🔥 მომხმარებლების შემოთავაზებული</span>`;
+
+    const track = document.getElementById('cm-mq-track');
+    let drag = false, moved = false, paused = false, sx = 0, sl = 0, rTimer;
+    const hold = (ms = 1800) => { paused = true; clearTimeout(rTimer); rTimer = setTimeout(() => paused = false, ms); };
+
+    track.addEventListener('mousedown', e => { drag = true; moved = false; paused = true; clearTimeout(rTimer); track.classList.add('drag'); sx = e.pageX; sl = track.scrollLeft; });
+    window.addEventListener('mousemove', e => { if (!drag) return; const w = (e.pageX - sx) * 1.25; if (Math.abs(w) > 6) moved = true; track.scrollLeft = sl - w; });
+    window.addEventListener('mouseup', () => { if (!drag) return; drag = false; track.classList.remove('drag'); hold(); });
+    track.addEventListener('touchstart', () => { paused = true; clearTimeout(rTimer); }, { passive: true });
+    track.addEventListener('touchend', () => hold(2000), { passive: true });
+    track.addEventListener('mouseenter', () => paused = true);
+    track.addEventListener('mouseleave', () => { if (!drag) paused = false; });
+    track.querySelectorAll('.cm-mq-card').forEach(c => c.addEventListener('click', () => {
+      if (moved) return;
+      const inp = document.getElementById('searchInput');
+      if (inp) { inp.value = c.dataset.t; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); inp.focus(); }
+    }));
+
+    (function tick() {
+      if (!paused && !drag && track.scrollWidth > track.clientWidth) {
+        track.scrollLeft += 0.55;
+        if (track.scrollLeft >= track.scrollWidth / 2) track.scrollLeft -= track.scrollWidth / 2;
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    const form = document.getElementById('cm-mq-form'), inp = document.getElementById('cm-mq-in'),
+          btn = document.getElementById('cm-mq-btn'), st = document.getElementById('cm-mq-st'),
+          ac = document.getElementById('cm-mq-ac');
+    let picked = null, acTimer;
+
+    inp.addEventListener('input', () => {
+      picked = null; clearTimeout(acTimer);
+      const q = inp.value.trim();
+      if (q.length < 2) return ac.classList.remove('open');
+      acTimer = setTimeout(async () => {
+        const list = await tmdbSearch(q, 5);
+        if (inp.value.trim() !== q || !list.length) return ac.classList.remove('open');
+        ac.innerHTML = list.map((it, i) => `<div class="cm-mq-ac-item" data-i="${i}"><img src="${esc(it.thumb || 'https://placehold.co/80x120/1e1e2c/fff?text=🎬')}"><div><b>${esc(it.title)}</b><small>${it.media_type === 'tv' ? '📺 სერიალი' : '🎬 ფილმი'}${it.year ? ' • ' + it.year : ''}</small></div></div>`).join('');
+        ac.classList.add('open');
+        ac.querySelectorAll('.cm-mq-ac-item').forEach(el => el.onclick = () => {
+          picked = list[el.dataset.i]; inp.value = picked.title; ac.classList.remove('open'); inp.focus();
+        });
+      }, 260);
+    });
+    document.addEventListener('click', e => { if (!e.target.closest('.cm-mq-wrap')) ac.classList.remove('open'); });
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault(); ac.classList.remove('open');
+      const raw = inp.value.trim();
+      if (raw.length < 2) { st.textContent = 'ჩაწერე ფილმის სახელი.'; st.className = 'cm-mq-status err'; return; }
+      btn.disabled = true; btn.textContent = 'იგზავნება...'; st.textContent = '';
+
+      const m = (picked && picked.title.toLowerCase() === raw.toLowerCase()) ? picked : ((await tmdbSearch(raw, 1))[0] || {});
+      const obj = { title: m.title || raw, media_type: m.media_type || 'movie', year: m.year || '', poster: m.poster || '', note: 'მომხმარებლის რეკომენდაცია' };
+      const msg = `🍿 <b>ახალი ფილმი!</b>\n<b>${esc(obj.title)}</b>${obj.year ? ` (${esc(obj.year)})` : ''} • ${obj.media_type === 'tv' ? '📺 სერიალი' : '🎬 ფილმი'}\n<pre>${esc(JSON.stringify(obj, null, 2))}</pre>`;
+
+      try {
+        const res = await (await fetch(`https://api.telegram.org/bot${CFG.bot}/sendMessage`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: CFG.chat, text: msg, parse_mode: 'HTML' })
+        })).json();
+        if (!res.ok) throw new Error();
+        inp.value = ''; picked = null;
+        st.textContent = 'დიდი მადლობა რჩევისთვის მადლობა! ფილმი გაიგზავნა.'; st.className = 'cm-mq-status ok';
+        setTimeout(() => st.textContent = '', 3000);
+      } catch (_) {
+        st.textContent = '❌ ვერ გაიგზავნა, სცადე თავიდან.'; st.className = 'cm-mq-status err';
+      } finally { btn.disabled = false; btn.textContent = 'გაგზავნა'; }
+    });
+  }, 250));
+})();
