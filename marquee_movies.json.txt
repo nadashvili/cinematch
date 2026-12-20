@@ -1,0 +1,37 @@
+[
+{
+"title": "Interstellar",
+"media_type": "movie",
+"year": "2014",
+"poster": "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
+"note": "მომხმარებლის რეკომენდაცია"
+},
+{
+"title": "Dark",
+"media_type": "tv",
+"year": "2017",
+"poster": "https://image.tmdb.org/t/p/w500/apbrbWs8M9lyOpJYU5WXrpFbk1Z.jpg",
+"note": "საუკეთესო სერიალი"
+},
+{
+"title": "Breaking Bad",
+"media_type": "tv",
+"year": "2008",
+"poster": "https://image.tmdb.org/t/p/w500/ztkUQFLlC19CCMYHW9o1zWhJRNq.jpg",
+"note": "კლასიკა"
+},
+{
+"title": "The Prestige",
+"media_type": "movie",
+"year": "2006",
+"poster": "https://image.tmdb.org/t/p/w500/tRNlZbgNCNOpLpbPEz5L8G8A0JN.jpg",
+"note": "მოულოდნელი ფინალი"
+},
+{
+  "title": "ზებუნებრივი",
+  "media_type": "tv",
+  "year": "2005",
+  "poster": "https://image.tmdb.org/t/p/w500/zmTSFMRmuFT35KyvVDO5RLvgXbU.jpg",
+  "note": "მომხმარებლის რეკომენდაცია"
+}
+]
