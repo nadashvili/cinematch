@@ -1799,7 +1799,7 @@ renderInfiniteMarquee(state.catalogItems);
         })).json();
         if (!res.ok) throw new Error();
         inp.value = ''; picked = null;
-        st.textContent = 'დიდი მადლობა რჩევისთვის მადლობა! ფილმი გაიგზავნა.'; st.className = 'cm-mq-status ok';
+        st.textContent = 'რჩევისთვის მადლობა! ფილმი გაიგზავნა.'; st.className = 'cm-mq-status ok';
         setTimeout(() => st.textContent = '', 3000);
       } catch (_) {
         st.textContent = '❌ ვერ გაიგზავნა, სცადე თავიდან.'; st.className = 'cm-mq-status err';
